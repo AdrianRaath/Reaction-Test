@@ -183,9 +183,10 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
    Working keywords are confirmed with the maintainer before each guide.
 
 7. **Guides hub and links.** `/guides` grouped by category with short intros.
-   Every tool page links the research behind it (Right-click, Spacebar Speed,
-   Memory and the Clicker link no guide today; Audio and F1 only the sleep
-   guide; the home page misses the age guide). Add a Guides column to the
+   Every tool page links the research behind it. As of 2026-12-13 (checked
+   in the built pages): the Clicker links no guide; Audio, F1 and Memory link
+   only the sleep guide; Right-click and Spacebar Speed link the CPS guide;
+   the home page links all four reaction guides. Add a Guides column to the
    footer (`SiteFooter.astro`) using the hub's categories, ending with "All
    guides"; the Site column then drops its Guides link.
 
