@@ -1,0 +1,171 @@
+---
+/**
+ * Clicks per second: what a hand can make against the most a mouse can
+ * pass on. Two groups on one linear axis (0 to 70).
+ *
+ * Finger rows: Fujii et al. (2009). Tapping studies assume a one-hand limit
+ * of 5 to 7 Hz (the bar shows the top of that range); the world's fastest
+ * drummer tapped at 10 Hz with a stick.
+ *
+ * Mouse rows are arithmetic on sourced parameters, and the source line says
+ * so. 125 Hz polling (Wimmer et al., 2019): one report per poll, and a click
+ * needs a button-down report and a button-up report, so 125 / 2 = 62.5.
+ * 20 ms debounce (the default TechPowerUp measured on the SPC Gear GEM Plus):
+ * if the firmware filters both the press and the release, a click cycle
+ * can't run under 40 ms, so 1000 / 40 = 25. Filtering the press alone
+ * doubles that; the chart shows the lower bound.
+ *
+ * Brightness encodes the group (hand = full ink, mouse ceilings = muted
+ * ink), never hue, and each group is labeled in text, so no legend. Values
+ * in mono (Monospace-Numerals Rule). Static HTML/CSS, zero JS.
+ */
+const AXIS_MAX = 70;
+
+const groups = [
+  {
+    label: 'Your hand',
+    kind: 'hand',
+    rows: [
+      { name: 'One finger', value: 7, note: 'Top of the 5 to 7 taps a second most studies assume' },
+      { name: 'Fastest hand', value: 10, note: 'A champion drummer, tapping with a stick' },
+    ],
+  },
+  {
+    label: 'Most clicks your mouse can pass on',
+    kind: 'mouse',
+    rows: [
+      {
+        name: '20 ms debounce',
+        value: 25,
+        note: 'The slowest default we found, at its lowest cap',
+      },
+      { name: '125 Hz polling', value: 62.5, note: 'A basic USB mouse, two reports per click' },
+    ],
+  },
+];
+
+const width = (value: number) => ((value / AXIS_MAX) * 100).toFixed(1);
+const format = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
+---
+
+<figure
+  class="guide-figure"
+  aria-label="Clicks per second. Your hand: one finger tops out near 7 in most tapping studies, and the fastest one-hand rate found was 10, by a champion drummer with a stick. Most clicks a mouse can pass on: at least 25 with a 20 millisecond debounce setting, and 62.5 for a basic USB mouse polled 125 times a second."
+>
+  <figcaption class="guide-figure-head">
+    <span class="guide-figure-title"
+      ><span class="guide-figure-emoji" aria-hidden="true">📊</span>Your hand runs out first</span
+    >
+    <span class="guide-figure-sub">Clicks per second, your hand against your mouse's ceiling</span>
+  </figcaption>
+
+  <div class="fvm-groups" aria-hidden="true">
+    {
+      groups.map((g) => (
+        <div class="fvm-group">
+          <span class="fvm-group-label">{g.label}</span>
+          {g.rows.map((r) => (
+            <div class="fvm-row">
+              <span class="fvm-name">{r.name}</span>
+              <div class="fvm-track">
+                <div
+                  class:list={['fvm-bar', { 'fvm-bar--mouse': g.kind === 'mouse' }]}
+                  style={`width: ${width(r.value)}%`}
+                />
+                <span class="fvm-value">{format(r.value)}/s</span>
+              </div>
+              <span class="fvm-note">{r.note}</span>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="guide-figure-source">
+    Sources: Fujii et al. (2009) for the hand rows. The mouse rows are our arithmetic on the polling
+    rate in Wimmer et al. (2019) and the debounce default TechPowerUp measured (2021).
+  </p>
+</figure>
+
+<style>
+  .fvm-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-block-start: var(--space-lg);
+  }
+
+  .fvm-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .fvm-group-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .fvm-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: var(--space-md);
+    row-gap: 2px;
+    align-items: center;
+  }
+
+  .fvm-name {
+    font-size: 0.8125rem;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .fvm-track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    /* Room for the value label at full bar width. */
+    padding-inline-end: 52px;
+  }
+
+  /* Hand rows at full ink: the hand is the limit the chart is about. */
+  .fvm-bar {
+    height: 12px;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--ink-primary);
+  }
+
+  /* Mouse ceilings muted by brightness, never hue. */
+  .fvm-bar--mouse {
+    background-color: color-mix(in srgb, var(--ink-secondary) 55%, transparent);
+  }
+
+  .fvm-value {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .fvm-note {
+    grid-column: 2;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  /* Phone widths: the row label moves above its bar so the bar keeps a
+     readable length. */
+  @media (max-width: 560px) {
+    .fvm-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fvm-note {
+      grid-column: 1;
+    }
+  }
+</style>

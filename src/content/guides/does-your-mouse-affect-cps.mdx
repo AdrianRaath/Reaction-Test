@@ -1,0 +1,153 @@
+---
+title: Does Your Mouse Affect Your CPS?
+pageTitle: 'Does Your Mouse Affect Your CPS? | ReflexLab'
+description: 'Does your mouse affect your CPS? A basic 125 Hz mouse can pass on 62 clicks a second, so polling rate costs you no clicks. Debounce and worn switches can.'
+subtitle: A basic USB mouse can pass on 62 clicks a second, several times what your hand can make
+snippet: A basic USB mouse can pass on 62 clicks a second, so polling rate costs you no clicks. A long debounce setting can cap your CPS, and a worn switch can add clicks you never made.
+order: 8
+category: click-speed
+datePublished: '2026-12-13'
+dateModified: '2026-12-13'
+tocLabels:
+  does-polling-rate-affect-cps: Polling rate
+faq:
+  - question: Does a gaming mouse increase your CPS?
+    answer: A little. In a lab study of key tapping, a lighter switch raised tapping speed by 4%. A gaming mouse's 1000 Hz polling adds no clicks, because a basic 125 Hz mouse can pass on 62 a second. Technique moves your score more, and alternating two fingers tapped 50% faster than one finger in another lab study.
+  - question: What is the best debounce time for CPS?
+    answer: Any setting up to 20 ms leaves room for at least 25 clicks a second, more than double the fastest one-hand tapping in the research. Fnatic advises 4 ms or more to avoid double clicks. A setting near 100 ms, which one mouse allows, can cap you at 10 clicks a second or fewer, and drag clicking needs a short window.
+  - question: Why does my mouse double click?
+    answer: A worn or corroded switch can bounce for longer than your mouse's debounce window, and the mouse counts one press as two. To check, start a 10-second run on the CPS test and click 10 times at a slow, steady pace. A count above 10 means your switch is doubling presses.
+---
+
+import FingerVsMouse from '../../components/guides/FingerVsMouse.astro';
+
+<div class="article-intro article-intro-callout">
+  Your mouse can pass on more clicks than your hand can make. A basic USB mouse reports to your
+  computer 125 times a second, room for 62 clicks, and the fastest one-hand tapping we found in the
+  research reached 10 a second. Your CPS score measures your hand. The mouse side can move it in two
+  ways: a long debounce setting caps your clicks, and a worn switch adds clicks you never made.
+</div>
+
+## Does polling rate affect CPS?
+
+Your computer collects clicks from your mouse on a schedule. It asks the mouse for a report at a fixed rate, the polling rate, and each report carries the state of the buttons. A basic low-speed USB mouse can ask for a report no more often than every 10 ms, and Windows and Linux round that down to 8 ms, or 125 reports a second. A gaming mouse can run at 1000 Hz, one report every millisecond.<sup class="cite"><a href="#source-1">1</a></sup>
+
+A click takes two reports, one with the button down and one with it up. At 125 reports a second, a mouse can pass on 62 clicks a second, and at 1000 Hz the ceiling rises to 500.
+
+Your hand runs out at a fraction of either number. Tapping studies assume a one-hand limit of 5 to 7 taps a second, and the fastest one-hand rate we found, 10 a second, came from a champion drummer holding a stick.<sup class="cite"><a href="#source-2">2</a></sup> Alternating two fingers, the idea behind butterfly clicking, tapped 50% faster than one finger in a lab comparison.<sup class="cite"><a href="#source-3">3</a></sup> Our <a href="/guides/average-cps">average CPS guide</a> covers the tapping research in full.
+
+<FingerVsMouse />
+
+Polling rate costs you time instead. At 125 Hz a click can wait up to 8 ms for its report. Researchers at the University of Regensburg forced 1000 Hz polling on 36 USB input devices, 16 of them mice, and the delay shrank on some devices and held on others.<sup class="cite"><a href="#source-1">1</a></sup> That delay adds to your score on the <a href="/">reaction time test</a>. On the <a href="/cps">CPS test</a>, each click arrives a few milliseconds late and the count stays the same.
+
+## Wireless and Bluetooth mice
+
+A wireless mouse with its own USB receiver reaches your computer through USB polling, the same as a wired one, and the Regensburg tests covered wired and wireless models.<sup class="cite"><a href="#source-1">1</a></sup>
+
+Bluetooth mice send reports in timed windows called connection intervals. Before Bluetooth Core 6.2, the shortest window Bluetooth LE allowed was 7.5 ms, an update rate of 133 Hz, above the 125 of a basic USB mouse.<sup class="cite"><a href="#source-4">4</a></sup> Your computer and mouse can agree on longer windows, and we found no study that counts clicks over Bluetooth. If your mouse also works with a cable or a receiver, run the CPS test once each way and compare.
+
+## Debounce time: the setting that can cap your CPS
+
+Most mouse buttons sit on mechanical switches,<sup class="cite"><a href="#source-5">5</a></sup> and their metal contacts bounce when they close, flickering on and off before they settle.<sup class="cite"><a href="#source-1">1</a></sup> Engineer Jack Ganssle timed the bounce on 18 switches, an old mouse button among them. He set aside two outliers, and the other 16 bounced for 1.6 ms on average and 6.2 ms at worst. A high-quality microswitch never bounced longer than 1.18 ms.<sup class="cite"><a href="#source-6">6</a></sup>
+
+Your mouse's firmware filters those echoes by ignoring the button for a set window after it registers a press, and that window is the debounce time.<sup class="cite"><a href="#source-1">1</a></sup> Fnatic's mouse software offers settings from 0 to 20 ms and advises 4 ms or more to avoid double clicks.<sup class="cite"><a href="#source-7">7</a></sup> TechPowerUp measured one mouse that shipped at 20 ms and accepted settings up to 100 ms.<sup class="cite"><a href="#source-5">5</a></sup>
+
+The window caps your speed because the mouse won't register a new press inside it. A 20 ms window leaves room for 50 clicks a second, or 25 if the firmware filters the release as well, more than double the fastest one-hand tapping in the research. Set it to 100 ms and the ceiling falls to 10 clicks a second, or 5 with the release filtered, inside the range of an ordinary hand. If your mouse software has a debounce or key response setting, check it before you chase a score.
+
+Drag clicking runs into the window first. Dragging a finger across the button makes the switch fire in a rapid burst, and the mouse drops any press that lands inside the window. A mouse with a short window lets more of the burst through, which explains why drag clicking works on some mice and fails on others. The <a href="/kohi-click-test">Kohi click test</a> counts whatever presses your mouse passes on.
+
+Optical switches read the press with a beam of light, so they have no contacts to bounce and need no debounce.<sup class="cite"><a href="#source-1">1</a></sup> That saves you the debounce delay on each click and leaves your count where it was.
+
+## Lighter switches help a little
+
+We found no study that times mouse clicks against button force. The closest is a key-tapping study. Radwin and Jeng had 25 adults tap one key as fast as they could in 13-second trials while the researchers varied the key's force and travel. Dropping the force needed to register a press from 0.71 to 0.31 newtons raised the tapping rate by 0.2 taps a second, or 4%. Cutting the travel before the press registered, from 4.0 to 1.0 mm, raised it by 2%.<sup class="cite"><a href="#source-8">8</a></sup>
+
+Omron's D2FC, a switch the company pitches for mice, comes in a 1.0 N version and a lighter 0.59 N version, so mouse switches overlap the range in the study.<sup class="cite"><a href="#source-9">9</a></sup> On a 7 CPS run, a 4% gain comes to about 0.3 clicks a second. That's worth knowing when you compare two mice, and too small to explain a gap of several clicks between them.
+
+## When your mouse adds clicks
+
+A failing switch can push your score up. Worn or corroded contacts can bounce for longer than the debounce window, and iFixit's technical writing lead, Arthur Shi, suggests the noise can overwhelm the mouse's filter and let phantom clicks through.<sup class="cite"><a href="#source-10">10</a></sup> One press shows up as two, and your CPS climbs on clicks you never made.
+
+The CPS test counts a click the moment your mouse reports the button going down, as the <a href="/methodology#clock">methodology page</a> explains, so it scores a phantom press the same as a real one. To check your switch, start a 10-second run on the <a href="/cps">CPS test</a> and click 10 times at a slow, steady pace. A count above 10 means your switch is doubling presses. If your mouse has a debounce setting, Fnatic suggests raising it until the double clicks stop.<sup class="cite"><a href="#source-7">7</a></sup>
+
+## Frequently asked questions
+
+### Does a gaming mouse increase your CPS?
+
+A little. In a lab study of key tapping, a lighter switch raised tapping speed by 4%.<sup class="cite"><a href="#source-8">8</a></sup> A gaming mouse's 1000 Hz polling adds no clicks, because a basic 125 Hz mouse can pass on 62 a second.<sup class="cite"><a href="#source-1">1</a></sup> Technique moves your score more, and alternating two fingers tapped 50% faster than one finger in another lab study.<sup class="cite"><a href="#source-3">3</a></sup>
+
+### What is the best debounce time for CPS?
+
+Any setting up to 20 ms leaves room for at least 25 clicks a second, more than double the fastest one-hand tapping in the research.<sup class="cite"><a href="#source-2">2</a></sup> Fnatic advises 4 ms or more to avoid double clicks.<sup class="cite"><a href="#source-7">7</a></sup> A setting near 100 ms, which one mouse allows, can cap you at 10 clicks a second or fewer, and drag clicking needs a short window.<sup class="cite"><a href="#source-5">5</a></sup>
+
+### Why does my mouse double click?
+
+A worn or corroded switch can bounce for longer than your mouse's debounce window, and the mouse counts one press as two.<sup class="cite"><a href="#source-10">10</a></sup> To check, start a 10-second run on the <a href="/cps">CPS test</a> and click 10 times at a slow, steady pace. A count above 10 means your switch is doubling presses.
+
+## Sources
+
+<ol class="sources-list">
+  <li id="source-1">
+    Wimmer, R., Schmid, A., &amp; Bockes, F. (2019). On the latency of USB-connected input devices.{' '}
+    <em>Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems</em>.
+    <a href="https://epub.uni-regensburg.de/40182/">epub.uni-regensburg.de</a>
+  </li>
+  <li id="source-2">
+    Fujii, S., Kudo, K., Ohtsuki, T., &amp; Oda, S. (2009). Tapping performance and underlying wrist
+    muscle activity of non-drummers, drummers, and the world's fastest drummer.{' '}
+    <em>Neuroscience Letters</em>.
+    <a href="https://pubmed.ncbi.nlm.nih.gov/19409958/">pubmed.ncbi.nlm.nih.gov</a>
+  </li>
+  <li id="source-3">
+    Aoki, T., &amp; Kinoshita, H. (2001). Temporal and force characteristics of fast double-finger,
+    single-finger and hand tapping. <em>Ergonomics</em>.
+    <a href="https://pubmed.ncbi.nlm.nih.gov/11936828/">pubmed.ncbi.nlm.nih.gov</a>
+  </li>
+  <li id="source-4">
+    Negrin, A. (2026). How Bluetooth Shorter Connection Intervals will impact the next generation of
+    wireless innovations. <em>Bluetooth SIG</em>.
+    <a href="https://www.bluetooth.com/blog/how-bluetooth-shorter-connection-intervals-will-impact-the-next-generation-of-wireless-innovations/">
+      bluetooth.com
+    </a>
+  </li>
+  <li id="source-5">
+    pzogel (2021). SPC Gear GEM Plus review: sensor and performance. <em>TechPowerUp</em>.
+    <a href="https://www.techpowerup.com/review/spc-gear-gem-plus/5.html">techpowerup.com</a>
+  </li>
+  <li id="source-6">
+    Ganssle, J. (2008). A guide to debouncing, or, how to debounce a contact in two easy pages.{' '}
+    <em>The Ganssle Group</em>.
+    <a href="https://web.archive.org/web/2025/https://www.ganssle.com/debouncing.htm">
+      web.archive.org
+    </a>
+  </li>
+  <li id="source-7">
+    Fnatic. How to change click debounce. <em>Fnatic Help Portal</em>.
+    <a href="https://help.fnatic.com/support/solutions/articles/77000554472-how-to-change-click-debounce">
+      help.fnatic.com
+    </a>
+  </li>
+  <li id="source-8">
+    Radwin, R. G., &amp; Jeng, O. J. (1997). Activation force and travel effects on overexertion in
+    repetitive key tapping. <em>Human Factors</em>.
+    <a href="https://pubmed.ncbi.nlm.nih.gov/9302885/">pubmed.ncbi.nlm.nih.gov</a>
+  </li>
+  <li id="source-9">
+    Omron. D2FC ultra subminiature basic switch. <em>Omron Electronic Components</em>.
+    <a href="https://components.omron.com/eu-en/products/switches/D2FC">components.omron.com</a>
+  </li>
+  <li id="source-10">
+    Purdy, K. (2022). More PC gaming mice should follow ROG's repairable switches. <em>iFixit</em>.
+    <a href="https://www.ifixit.com/News/57357/more-pc-gaming-mice-should-follow-rogs-repairable-switches">
+      ifixit.com
+    </a>
+  </li>
+</ol>
+
+<section class="article-cta">
+  <h2>Count your clicks</h2>
+
+A 10-second run on the CPS test shows what your hand can do, and the counter shows whether your switch is adding clicks.
+
+  <a href="/cps" class="btn btn-primary">Take the CPS Test</a>
+</section>

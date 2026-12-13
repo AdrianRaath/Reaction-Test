@@ -174,9 +174,13 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
       visual reaction time" (confirmed by the maintainer 2026-12-13; also a
       secondary keyword of the Audio page, which keeps "audio reaction time
       test"). Built 2026-12-13 at `/guides/auditory-vs-visual-reaction-time`,
-      with its approved tool-page changes; uncommitted.
-   2. F1 driver reaction times → F1 test. Working keyword "F1 driver reaction
-      time".
+      with its approved tool-page changes; committed on `dev` (d7982a1).
+   2. Does your mouse affect your CPS → CPS, Kohi and Right-click tests.
+      Keyword "does your mouse affect CPS" (maintainer took the recommendation
+      2026-12-13; polling rate, debounce and switches ride in the H2s). Replaces
+      the F1 guide, which moved to the backlog. Built 2026-12-13 at
+      `/guides/does-your-mouse-affect-cps`, with its approved tool-page
+      changes; uncommitted.
    3. Refresh rate and input lag → Reaction test and Aim. Working keyword "does
       refresh rate affect reaction time". Must agree with the aim guide's
       frame-rate section.
@@ -206,6 +210,9 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
 
 **Backlog**
 
+- F1 driver reaction time guide → F1 test (working keyword "F1 driver
+  reaction time"). Swapped out of Release 2 for the mouse/CPS guide on
+  2026-12-13 at the maintainer's request.
 - Original measurement study (only if a second application is rejected):
   scripted-input timing error per browser engine, or end-to-end latency filmed
   with a phone's 240 fps slow-motion camera.
@@ -234,6 +241,10 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
 - 2026-12-13: changes to tool pages or `/methodology` prompted by a new
   guide's data are proposed first and made only once the maintainer
   approves them (maintainer: "always check that with me").
+- 2026-12-13: guide 2 becomes a click-speed guide, "Does your mouse affect
+  your CPS?", in place of the F1 guide (backlog). Keyword left to the
+  recommendation, as search volume is low and the guide's job is supporting
+  the CPS tool pages (maintainer).
 
 ## 7. Changelog
 
@@ -260,3 +271,11 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   Shelton & Kumar (2010) for Shaw et al. (2020) and link the guide; the home
   page's "20-40ms" stimulus line becomes 20 to 50 ms with a link to the
   guide. Stop-slop skill pass run on the guide, captions and new copy.
+- 2026-12-13: Guide 2 built: `does-your-mouse-affect-cps.mdx`, ten sources,
+  one figure (`FingerVsMouse`: hand rates against the mouse's polling and
+  debounce ceilings). Stop-slop skill pass run. Tool-page changes for `/cps`
+  (mouse FAQ, tip card, hardware factor) and Right-click (FAQ line) proposed
+  to the maintainer and approved the same day, then made: polling rate costs
+  no clicks (62 a second at 125 Hz), a lighter switch adds about 4%, a long
+  debounce setting can cap clicks; the `/cps` FAQ and hardware factor link
+  the guide.
