@@ -1,0 +1,66 @@
+---
+/**
+ * Simple reaction time to a 1 kHz tone and a faint Gabor patch at four
+ * strength settings, from Leone & McCourt (2013): 4 adults, 2,550 trials
+ * each, with blank catch trials mixed in. Conditions 1 to 4 in the paper's
+ * order: both stimuli set to equal detectability (d′ ≈ 2; the difference
+ * was not significant), the light made stronger, the tone made louder, and
+ * both made clearly suprathreshold.
+ *
+ * The takeaway is the flip: whichever signal is stronger wins, and with
+ * both clear the sound leads by 30 ms. The plot lives in SoundLightBars;
+ * this component owns the data, caption, and source.
+ */
+import SoundLightBars from './SoundLightBars.astro';
+
+const rows = [
+  {
+    label: 'Both faint',
+    note: 'Tone and light set to be equally hard to detect',
+    sound: 424.6,
+    light: 431.9,
+  },
+  {
+    label: 'Light made stronger',
+    note: 'Faint tone, clearer light',
+    sound: 450.0,
+    light: 315.8,
+    faster: 'Light' as const,
+  },
+  {
+    label: 'Tone made louder',
+    note: 'Louder tone, faint light',
+    sound: 301.5,
+    light: 441.7,
+    faster: 'Sound' as const,
+  },
+  {
+    label: 'Both made stronger',
+    note: 'Tone and light both clear',
+    sound: 286.3,
+    light: 316.7,
+    faster: 'Sound' as const,
+  },
+];
+---
+
+<figure
+  class="guide-figure"
+  aria-label="Simple reaction time to a tone and to a light at four signal strengths, 4 adults, 2,550 trials each. Both faint: sound 424.6 milliseconds, light 431.9, no significant difference. Light made stronger: sound 450.0, light 315.8, light faster by 134.2. Tone made louder: sound 301.5, light 441.7, sound faster by 140.2. Both made stronger: sound 286.3, light 316.7, sound faster by 30.4."
+>
+  <figcaption class="guide-figure-head">
+    <span class="guide-figure-title"
+      ><span class="guide-figure-emoji" aria-hidden="true">📊</span>The stronger signal wins</span
+    >
+    <span class="guide-figure-sub"
+      >Simple reaction time in milliseconds at four signal strengths, 4 adults, 2,550 trials each</span
+    >
+  </figcaption>
+
+  <SoundLightBars rows={rows} max={500} />
+
+  <p class="guide-figure-source">
+    Source: Leone &amp; McCourt (2013). Faint signals and blank trials with nothing to react to slow
+    the responses, so these times run longer than a typical reaction test's.
+  </p>
+</figure>

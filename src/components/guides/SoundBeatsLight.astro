@@ -1,0 +1,62 @@
+---
+/**
+ * Simple reaction time to a sound and to a light in the same people, from
+ * three separate studies: Hanson et al. (2009), 5 trained adults, means,
+ * onsets verified on an oscilloscope; Shaw et al. (2020), 37 adults,
+ * Table 1 "Pure A" and "Pure V" medians of participant medians; Jain et al.
+ * (2015), 120 students on a laptop, Table 1, each student's fastest of five
+ * tries.
+ *
+ * The samples and equipment differ, so each group names its own and the
+ * source line says to compare gaps, not times, across studies. The plot
+ * lives in SoundLightBars; this component owns the data, caption, and
+ * source.
+ */
+import SoundLightBars from './SoundLightBars.astro';
+
+const rows = [
+  {
+    label: 'Hanson et al. (2009)',
+    note: '5 trained adults, LED flash and noise burst, timing checked on an oscilloscope',
+    sound: 161.3,
+    light: 206.9,
+    faster: 'Sound' as const,
+  },
+  {
+    label: 'Shaw et al. (2020)',
+    note: '37 adults, tone in headphones and red disk on a monitor, median times',
+    sound: 192.5,
+    light: 227.4,
+    faster: 'Sound' as const,
+  },
+  {
+    label: 'Jain et al. (2015)',
+    note: '120 students on a laptop, each one’s fastest of five tries',
+    sound: 228.0,
+    light: 247.6,
+    faster: 'Sound' as const,
+  },
+];
+---
+
+<figure
+  class="guide-figure"
+  aria-label="Simple reaction time to a sound and to a light in the same people, from three separate studies. Hanson and colleagues, 2009, 5 trained adults: sound 161.3 milliseconds, light 206.9, sound faster by 45.6. Shaw and colleagues, 2020, 37 adults: sound 192.5, light 227.4, sound faster by 34.9. Jain and colleagues, 2015, 120 students on a laptop, fastest of five tries: sound 228.0, light 247.6, sound faster by 19.6."
+>
+  <figcaption class="guide-figure-head">
+    <span class="guide-figure-title"
+      ><span class="guide-figure-emoji" aria-hidden="true">📊</span>Sound beat light in all three
+      studies</span
+    >
+    <span class="guide-figure-sub"
+      >Simple reaction time in milliseconds. Each study tested the same people with both signals</span
+    >
+  </figcaption>
+
+  <SoundLightBars rows={rows} max={250} />
+
+  <p class="guide-figure-source">
+    Sources: Hanson et al. (2009), Shaw et al. (2020), Jain et al. (2015). Each study used its own
+    equipment, so compare the gaps across studies.
+  </p>
+</figure>

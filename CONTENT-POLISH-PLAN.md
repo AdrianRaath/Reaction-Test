@@ -43,8 +43,10 @@ guides and the tool pages must always agree and never contradict each other.
 - Conflicts are fixed in the copy, never by moving rank thresholds (stored
   achieved ranks depend on them).
 - Each new guide: if its data changes or sharpens anything on a tool page or
-  `/methodology`, update those in the same release (maintainer, 2026-12-13).
-  The step is in `NEW-GUIDE.md`'s checklist.
+  `/methodology`, propose the change to the maintainer (page, current text,
+  new text, source) and make it only once approved, in the same release as
+  the guide (maintainer, 2026-12-13). The step is in `NEW-GUIDE.md`'s
+  checklist.
 
 **Copy rules** (as for all ReflexLab copy): draft with the stop-slop skill;
 never claim "no ads"; no personal name, byline or author persona anywhere
@@ -168,9 +170,11 @@ built.
 Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
 
 6. **Four guides**, each backing a tool that lacks one. Order:
-   1. Auditory vs visual reaction time → Audio test. Working keyword
-      "auditory vs visual reaction time" (currently a secondary keyword of the
-      Audio page; the tool keeps "audio reaction time test").
+   1. Auditory vs visual reaction time → Audio test. Keyword "auditory vs
+      visual reaction time" (confirmed by the maintainer 2026-12-13; also a
+      secondary keyword of the Audio page, which keeps "audio reaction time
+      test"). Built 2026-12-13 at `/guides/auditory-vs-visual-reaction-time`,
+      with its approved tool-page changes; uncommitted.
    2. F1 driver reaction times → F1 test. Working keyword "F1 driver reaction
       time".
    3. Refresh rate and input lag → Reaction test and Aim. Working keyword "does
@@ -227,6 +231,9 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   every other tool with its registry blurb (the same text at the foot of ten
   pages). Heading stays "More tools" (no H2 change). Icons in Signal Green,
   recorded in DESIGN.md as the Next-Test Exception (maintainer).
+- 2026-12-13: changes to tool pages or `/methodology` prompted by a new
+  guide's data are proposed first and made only once the maintainer
+  approves them (maintainer: "always check that with me").
 
 ## 7. Changelog
 
@@ -246,3 +253,10 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
 - 2026-12-13: Curated "More tools" cards built: map and 30 lines in
   `src/data/related-tools.ts`, unit test, green icons, NEW-TOOL.md steps,
   `otherTools()` removed. Card lines await the maintainer's read.
+- 2026-12-13: Guide 1 built: `auditory-vs-visual-reaction-time.mdx`, nine
+  sources, two figures (`SoundBeatsLight`, `StrongerSignalWins`, sharing the
+  `SoundLightBars` plot). Proposed to the maintainer and approved the same
+  day, then made: the Audio page's auditory-vs-visual section and FAQ swap
+  Shelton & Kumar (2010) for Shaw et al. (2020) and link the guide; the home
+  page's "20-40ms" stimulus line becomes 20 to 50 ms with a link to the
+  guide. Stop-slop skill pass run on the guide, captions and new copy.

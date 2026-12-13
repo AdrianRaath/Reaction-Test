@@ -1,0 +1,193 @@
+---
+/**
+ * The plot inside a sound-vs-light figure: one group per study or
+ * condition, each with a bar for the reaction time to a sound and a bar for
+ * the reaction time to a light, both from a zero baseline. Shared by
+ * SoundBeatsLight and StrongerSignalWins; each of those owns its data,
+ * caption, and source line.
+ *
+ * Two series, so a legend is present. Identity rides on brightness and a
+ * fixed order (sound always first), never hue, and each group's verdict
+ * line names the faster sense in text. Measured values and differences in
+ * mono (Monospace-Numerals Rule), to the decimal the study reported. Static
+ * HTML/CSS, zero JS.
+ */
+interface Row {
+  /** The study or condition, e.g. "Shaw et al. (2020)". */
+  label: string;
+  /** Who was tested, or how the signals were set. */
+  note: string;
+  sound: number;
+  light: number;
+  /** The faster sense; omit when the study found no significant difference. */
+  faster?: 'Sound' | 'Light';
+}
+
+interface Props {
+  rows: Row[];
+  /** Axis maximum in ms; bars are drawn as a share of it. */
+  max: number;
+}
+
+const { rows, max } = Astro.props;
+
+const width = (ms: number) => ((ms / max) * 100).toFixed(1);
+const gap = (r: Row) => Math.abs(r.light - r.sound).toFixed(1);
+---
+
+<ul class="slb-legend" aria-hidden="true">
+  <li><span class="slb-swatch slb-swatch--sound"></span>Sound</li>
+  <li><span class="slb-swatch slb-swatch--light"></span>Light</li>
+</ul>
+
+<div class="slb-groups" aria-hidden="true">
+  {
+    rows.map((r) => (
+      <div class="slb-group">
+        <div class="slb-head">
+          <span class="slb-label">{r.label}</span>
+          <span class="slb-verdict">
+            {r.faster ? (
+              <>
+                {r.faster} faster by <span class="slb-mono">{gap(r)} ms</span>
+              </>
+            ) : (
+              'No significant difference'
+            )}
+          </span>
+          <span class="slb-note">{r.note}</span>
+        </div>
+        <div class="slb-bars">
+          <div class="slb-track">
+            <div class="slb-bar slb-bar--sound" style={`width: ${width(r.sound)}%`} />
+            <span class="slb-value">{r.sound.toFixed(1)} ms</span>
+          </div>
+          <div class="slb-track">
+            <div class="slb-bar slb-bar--light" style={`width: ${width(r.light)}%`} />
+            <span class="slb-value slb-value--light">{r.light.toFixed(1)} ms</span>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .slb-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+  }
+
+  .slb-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .slb-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  .slb-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-block-start: var(--space-md);
+  }
+
+  .slb-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-md);
+    row-gap: 2px;
+    align-items: baseline;
+    margin-block-end: var(--space-sm);
+  }
+
+  .slb-label {
+    font-size: 0.8125rem;
+    color: var(--ink-primary);
+  }
+
+  .slb-verdict {
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .slb-mono {
+    font-family: var(--font-mono);
+    color: var(--ink-primary);
+  }
+
+  .slb-note {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .slb-bars {
+    display: flex;
+    flex-direction: column;
+    /* The 2px surface gap between adjacent bars. */
+    gap: 2px;
+  }
+
+  .slb-track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    /* Room for the value label at full bar width. */
+    padding-inline-end: 72px;
+  }
+
+  .slb-bar {
+    height: 10px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .slb-bar--sound,
+  .slb-swatch--sound {
+    background-color: var(--ink-primary);
+  }
+
+  .slb-bar--light,
+  .slb-swatch--light {
+    background-color: color-mix(in srgb, var(--ink-secondary) 55%, transparent);
+  }
+
+  .slb-value {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .slb-value--light {
+    font-weight: 400;
+    color: var(--ink-secondary);
+  }
+
+  /* Phone widths: the verdict drops under the label so neither clips. */
+  @media (max-width: 560px) {
+    .slb-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slb-verdict {
+      grid-row: 3;
+      text-align: start;
+    }
+  }
+</style>

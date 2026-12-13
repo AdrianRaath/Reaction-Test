@@ -254,9 +254,11 @@ From `[slug].astro` + the registry, with zero per-guide work:
       `src/content` and `src/pages` for every figure and claim the guide
       makes. Where the new research corrects or sharpens a tool page or
       `/methodology` (including a rank table's footing in its "Where the
-      Ranks Come From" section), update them in the same release and bump
-      the methodology page's `LAST_UPDATED`. Never move a rank threshold to
-      match; change the copy.
+      Ranks Come From" section), list each change for the maintainer (page,
+      current text, new text, source) and make none until they approve it.
+      Approved changes ship in the same release as the guide; bump the
+      methodology page's `LAST_UPDATED` if it changes. Never move a rank
+      threshold to match; change the copy.
 - [ ] Desktop eyeball at ~1440px: figures, TOC alignment, header.
 - [ ] **True mobile eyeball** at 375px and 320px. Headless Edge on this
       machine enforces a ~500px window floor — render the page inside a
