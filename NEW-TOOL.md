@@ -106,11 +106,12 @@ See `SPACEBAR-CLICKER-DESIGN.md` §16 for the full set of decisions, and
 
 Add one object to the `tools` array: `href`, `name`, `navLabel`, `icon`
 (Phosphor, `ph:*`, inlined at build time), `blurb`. This alone puts the tool
-in the sidebar, the footer, every other tool's "More tools" section, and the
-sitemap. The list is deliberately flat — no categories. The footer groups
-tools by type, and that grouping lives in `TOOL_GROUPS` in
-`src/components/SiteFooter.astro`: add the new href to the right group. A
-tool left out still gets a footer link, at the end of the last tool group.
+in the sidebar, the footer and the sitemap. The list is deliberately flat — no
+categories. The footer groups tools by type, and that grouping lives in
+`TOOL_GROUPS` in `src/components/SiteFooter.astro`: add the new href to the
+right group. A tool left out still gets a footer link, at the end of the last
+tool group. The "More tools" cards are curated by hand in
+`src/data/related-tools.ts` (see the checklist).
 
 ## Step 2 — Engine definition (`src/data/tool-defs.ts`)
 
@@ -205,8 +206,9 @@ mode, and announces state changes through a `visually-hidden`
 
 ## Step 6 — What you get for free
 
-- Sidebar/footer/cross-links and the sitemap entry (priority 0.9) — from the
-  registry; the sitemap regenerates on every build.
+- Sidebar/footer links and the sitemap entry (priority 0.9) — from the
+  registry; the sitemap regenerates on every build. The "More tools" cards
+  are not automatic: see the checklist.
 - localStorage persistence, PB/average/trend/history/rank-checklist UI, the
   reset flow, and lazy Chart.js loading — from the rig.
 - Canonical URL, OG/Twitter tags, GA — from `BaseLayout`.
@@ -250,6 +252,11 @@ mode, and announces state changes through a `visually-hidden`
       anything special about how it measures, and where its rank table or
       milestones come from. Link the methodology page from the tool's
       "How it works" section.
+- [ ] "More tools" cards (`src/data/related-tools.ts`): give the tool three
+      related tools, each with a line written for that pairing (facts from
+      the target page only, stop-slop). Add the new tool to one to three
+      existing tools' lists, replacing their weakest pairing, with a new line
+      for each. `npm test` fails until every tool has three valid cards.
 - [ ] Footer: the tool sits in the right group in `TOOL_GROUPS`
       (`SiteFooter.astro`), not at the end of the last one by default.
 

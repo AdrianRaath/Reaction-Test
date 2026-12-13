@@ -1,17 +1,26 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { otherTools } from '../../data/tools';
+import { relatedFor } from '../../data/related-tools';
 
-// Registry-driven cross-links (§3.3 / phase 6). With no catalogue page, this
-// section plus the sidebar is the entirety of tool-to-tool discovery — a new
-// registry entry appears here on every other tool page with no page edits.
+// Three curated tools per page, each with a line written for this pairing
+// (src/data/related-tools.ts, 2026-12-13). The old version listed every other
+// tool with its registry blurb, which put the same text at the foot of every
+// tool page. The sidebar and footer still link every tool.
+//
+// The green icons are the Next-Test Exception in DESIGN.md: each card starts
+// another test, so the green means go. Only the icon and its tile carry it.
 
 interface Props {
-  /** The current tool's href — excluded from the list. */
+  /** The current tool's href: picks this page's cards. */
   current: string;
 }
 
-const related = otherTools(Astro.props.current);
+const related = relatedFor(Astro.props.current);
+
+const CTA: Record<string, string> = {
+  '/spacebar-clicker': 'Play the game',
+  '/aim-trainer': 'Start training',
+};
 ---
 
 {
@@ -20,30 +29,33 @@ const related = otherTools(Astro.props.current);
       <div class="container">
         <h2 id="related-tools-heading">More tools</h2>
         <div class="related-grid">
-          {related.map((tool) => (
+          {related.map(({ tool, why }) => (
             <a href={tool.href} class="related-card">
-              <span class="related-icon">
-                <Icon name={tool.icon} width={20} height={20} aria-hidden="true" />
-              </span>
-              <span class="related-body">
+              <span class="related-head">
+                <span class="related-icon">
+                  <Icon name={tool.icon} width={22} height={22} aria-hidden="true" />
+                </span>
                 <span class="related-name">{tool.name}</span>
-                <span class="related-blurb">{tool.blurb}</span>
               </span>
-              <svg
-                class="related-arrow"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M6 12L10 8L6 4"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <span class="related-why">{why}</span>
+              <span class="related-cta">
+                {CTA[tool.href] ?? 'Take the test'}
+                <svg
+                  class="related-arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 12L10 8L6 4"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
             </a>
           ))}
         </div>
@@ -54,6 +66,7 @@ const related = otherTools(Astro.props.current);
 
 <style>
   .related-tools {
+    container-type: inline-size;
     padding: var(--space-2xl) 0;
   }
 
@@ -68,22 +81,33 @@ const related = otherTools(Astro.props.current);
     font-size: var(--text-headline-size);
   }
 
+  /* One column until three fit side by side: a 2 + 1 split leaves an orphan. */
   .related-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-lg);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  @container (min-width: 720px) {
+    .related-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
   }
 
   .related-card {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: var(--space-md);
     padding: var(--space-lg);
     border: 1px solid var(--line);
     border-radius: var(--radius-xl);
     background-color: var(--panel-02);
     text-decoration: none;
-    transition: all var(--duration-fast) var(--ease);
+    transition:
+      background-color var(--duration-fast) var(--ease),
+      border-color var(--duration-fast) var(--ease),
+      transform var(--duration-fast) var(--ease);
   }
 
   .related-card:hover {
@@ -92,46 +116,69 @@ const related = otherTools(Astro.props.current);
     transform: translateY(-2px);
   }
 
+  .related-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  /* The Next-Test Exception (DESIGN.md): Signal Green on the glyph, with a
+     faint tile and hairline in the same hue. No glow, no fill elsewhere. */
   .related-icon {
     display: flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--line-subtle);
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(34 197 94 / 22%);
     border-radius: var(--radius-md);
-    background-color: var(--panel-03);
-    color: var(--ink-secondary);
-  }
-
-  .related-body {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 2px;
+    background-color: rgb(34 197 94 / 10%);
+    color: var(--signal-green);
   }
 
   .related-name {
     font-size: var(--text-title-size);
     font-weight: var(--text-title-weight);
+    line-height: 1.3;
+    color: var(--ink-primary);
   }
 
-  .related-blurb {
-    font-size: var(--text-label-size);
+  .related-why {
+    font-size: 0.9375rem;
+    line-height: 1.6;
     color: var(--ink-secondary);
   }
 
+  .related-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-block-start: auto;
+    color: var(--ink-primary);
+    font-size: var(--text-label-size);
+    font-weight: 600;
+  }
+
   .related-arrow {
-    width: 16px;
-    height: 16px;
-    margin-inline-start: auto;
+    width: 14px;
+    height: 14px;
     flex-shrink: 0;
     color: var(--ink-muted);
-    transition: transform var(--duration-fast) var(--ease);
+    transition:
+      transform var(--duration-fast) var(--ease),
+      color var(--duration-fast) var(--ease);
   }
 
   .related-card:hover .related-arrow {
+    color: var(--ink-primary);
     transform: translateX(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .related-card:hover,
+    .related-card:hover .related-arrow {
+      transform: none;
+    }
   }
 </style>

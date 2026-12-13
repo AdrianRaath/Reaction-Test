@@ -2,9 +2,10 @@
  * The tool registry — single source of truth for every tool on the site.
  * See REVAMP.md §3.3.
  *
- * Drives the sidebar, related-tool cross-links, the sitemap, JSON-LD, and each
- * tool page's SEO block. Adding a tool should mean one entry here, one content
- * file, and one measurement loop — nothing else.
+ * Drives the sidebar, the footer, the sitemap, JSON-LD, and each tool page's
+ * SEO block. Adding a tool should mean one entry here, one content file, one
+ * measurement loop, and its cards in related-tools.ts (the curated "More
+ * tools" section, 2026-12-13).
  *
  * Deliberately has NO category field. Tools are standalone and the list stays
  * flat; grouping is a presentational concern that can be added later without
@@ -24,7 +25,7 @@ export interface Tool {
   navLabel: string;
   /** Iconify name, inlined as SVG at build time. */
   icon: string;
-  /** One line, used on cross-links and link previews. */
+  /** One line, used in the About page's tool list. */
   blurb: string;
   /**
    * Whether the page runs the telemetry rig (best / average / rank in the
@@ -136,9 +137,4 @@ export const secondaryLinks: NavLink[] = [
 /** Resolve the registry entry for a route, if it is a tool. */
 export function getTool(href: string): Tool | undefined {
   return tools.find((t) => t.href === href);
-}
-
-/** Every tool except the one given — the basis for cross-linking (§3.3). */
-export function otherTools(href: string): Tool[] {
-  return tools.filter((t) => t.href !== href);
 }

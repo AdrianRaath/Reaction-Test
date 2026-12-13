@@ -221,6 +221,11 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   Standing addition to the alignment rule: when a new guide's data changes
   anything, update the related tool pages and `/methodology` in the same
   release (maintainer).
+- 2026-12-13: "More tools" on tool pages becomes three curated cards per
+  page, each with a line written for that pairing, in place of the list of
+  every other tool with its registry blurb (the same text at the foot of ten
+  pages). Heading stays "More tools" (no H2 change). Icons in Signal Green,
+  recorded in DESIGN.md as the Next-Test Exception (maintainer).
 
 ## 7. Changelog
 
@@ -237,3 +242,6 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   are not headings (maintainer picked the layout; Spacebar Clicker under
   Click Speed). Guides column deferred to Release 2 item 7, to match the hub
   categories.
+- 2026-12-13: Curated "More tools" cards built: map and 30 lines in
+  `src/data/related-tools.ts`, unit test, green icons, NEW-TOOL.md steps,
+  `otherTools()` removed. Card lines await the maintainer's read.
