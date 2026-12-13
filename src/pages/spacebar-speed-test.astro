@@ -127,7 +127,7 @@ const checklistRanks = [...(spacebarTool.ranks ?? [])].reverse();
             <div class="result-time-row">
               <span class="result-time readout" id="sb-final">0.0</span>
               <span class="result-unit">CPS</span>
-              <span class="rank-badge" id="sb-rank-label">Advanced</span>
+              <span class="rank-badge" id="sb-rank-label"></span>
             </div>
             <p class="cps-result-meta" id="sb-result-meta">0 presses in 5s</p>
             <p class="cps-best-flag" id="sb-best-flag" hidden>
@@ -135,9 +135,7 @@ const checklistRanks = [...(spacebarTool.ranks ?? [])].reverse();
             </p>
           </div>
 
-          <p class="result-message" id="sb-message">
-            Nice pace. Keep practicing to climb the ranks.
-          </p>
+          <p class="result-message" id="sb-message"></p>
 
           <button class="btn btn-try-again" id="sb-try-again" type="button">Try Again</button>
         </div>

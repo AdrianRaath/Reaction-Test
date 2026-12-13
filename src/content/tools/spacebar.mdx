@@ -1,21 +1,21 @@
 ---
 faq:
   - question: 'What is a spacebar speed test?'
-    answer: 'A spacebar speed test measures how many times you can press the spacebar in a fixed window of time. Pick a duration, press the spacebar as fast as you can, and your score is your total presses divided by the seconds elapsed. The clock starts on your first press, so there is no countdown to sit through.'
+    answer: 'A spacebar speed test measures how many times you can press the spacebar in a fixed window of time. Pick a duration, press as fast as you can, and your score is total presses divided by seconds. The clock starts on your first press.'
   - question: 'What is a good spacebar speed?'
-    answer: 'Most people manage 6 to 8 presses per second with one thumb. Anything above 9 is fast, and holding 12 or more takes an alternating technique rather than a single thumb. Scores also fall as the duration grows, so 10 presses per second over 5 seconds is easier than holding 8 for a full minute.'
+    answer: 'Most people manage 6 to 8 presses per second with one thumb. Above 9 is fast, and holding 12 or more takes an alternating technique. Scores drop as the duration grows, so 10 per second over 5 seconds is easier than 8 over a minute.'
   - question: 'How can I press the spacebar faster?'
-    answer: 'Switch from one thumb to two fingers alternating on the bar, which nearly doubles most peoples rate. Rest your palms on the desk so your fingers do the work, tap near the middle of the bar where the stabilisers are evenest, and keep a rhythm you can hold instead of sprinting the first two seconds. Warm up with a throwaway run first.'
+    answer: 'Alternate two fingers on the bar instead of using one thumb, which nearly doubles most rates. Rest your palms on the desk, tap near the middle of the bar, and hold a rhythm rather than sprinting the first two seconds. Warm up with a throwaway run.'
   - question: 'Does my keyboard affect my spacebar speed?'
-    answer: 'Yes. Linear mechanical switches actuate partway down and reset fast, so they register quick repeated taps better than a membrane keyboard that needs a full press. Debounce time matters too: most keyboards ignore a second signal within a few milliseconds of the first, which puts a ceiling on very fast tapping. The spacebar is also the longest key on the board, so its stabilisers make the edges feel slower than the centre.'
+    answer: "Yes. Linear mechanical switches actuate partway down and reset fast, so they handle quick taps better than a membrane board that wants a full press. Debounce time sets a ceiling on very fast tapping, and the spacebar's stabilisers make its edges feel slower than its centre."
   - question: 'Can I hold the spacebar down instead of pressing it?'
-    answer: 'No. Holding the key makes your operating system fire auto-repeat events, and the test ignores every one of them. Only a fresh press counts, so a held spacebar scores zero after the first press.'
+    answer: 'No. Holding the key makes your operating system fire auto-repeat events and the test discards every one of them. Only a fresh press counts.'
   - question: 'Is the spacebar faster than clicking a mouse?'
-    answer: 'It depends on your hands and your hardware. The spacebar suits alternating fingers, which is why two-finger techniques push it past most single-finger mouse clicking. Mouse techniques like jitter and butterfly clicking reach higher peaks for trained players. Compare spacebar scores against other spacebar scores rather than against your CPS test results, since the two use different muscles and different hardware.'
+    answer: 'It depends on your hands and your hardware. The spacebar gives two fingers room to take turns, and two index fingers get most people past 10 presses a second. Butterfly clicking alternates two fingers on one mouse button, and lab data puts that near 7.5 to 9 clicks a second. Compare spacebar scores against other spacebar scores, since the two tests use different muscles and different hardware.'
   - question: 'How many times can you press the spacebar in 10 seconds?'
-    answer: 'At an average 7 presses per second, 10 seconds works out to roughly 70 presses. Fast players clear 90, and 120 in ten seconds puts you at 12 per second, which is Elite on this test. Set the duration to 10 seconds and the results panel shows your total press count next to your score.'
-  - question: 'How is my data stored?'
-    answer: "Your browser stores everything (best spacebar speed, run history, trend, achieved ranks, and settings) locally using localStorage. None of it reaches a server, so your results stay private on your device and won't sync across browsers."
+    answer: 'At an average 7 presses per second, 10 seconds comes to about 70 presses. Fast players clear 90, and 120 works out to 12 per second, which is Elite here. Set the duration to 10 seconds and your results show the total press count beside your score.'
+  - question: 'Which test length should I pick?'
+    answer: "Five seconds measures your top speed. Thirty and 60 seconds measure how long you can hold a pace, and your rate fades as the run goes on. Pick one length for tracking progress, since scores from different lengths don't compare."
 ---
 
 <section id="what-is" class="info-section">
@@ -81,7 +81,7 @@ faq:
     <div class="note">
       <strong>Note:</strong> Holding the spacebar down does nothing. Your operating system fires
       auto-repeat events when a key is held, and the test throws all of them away. One press, one
-      count.
+      count. The <a href="/methodology#ranks">methodology page</a> explains why spacebar speed has its own rank table.
     </div>
 
   </div>
@@ -114,7 +114,7 @@ faq:
       <div class="rank-row intermediate">
         <span class="rank-name">Intermediate</span>
         <span class="rank-range">5–7.4 CPS</span>
-        <span class="rank-desc">The range most single-thumb players sit in.</span>
+        <span class="rank-desc">Steady one-thumb pressing.</span>
       </div>
       <div class="rank-row beginner">
         <span class="rank-name">Beginner</span>
@@ -127,8 +127,7 @@ faq:
       mouse have different ceilings, so the click tests use their own table. Compare a spacebar score
       against your other spacebar scores.
 
-      Duration shapes the number too. A 5-second sprint flatters your peak, while 60 seconds asks
-      your forearm to hold that pace, so reaching a tier over a minute is the harder feat.
+      Duration shapes the number too. A 5-second sprint flatters your peak, while 60 seconds asks you to hold that pace as your rate fades, so reaching a tier over a minute is the harder feat.
 
   </div>
 </section>
@@ -137,8 +136,7 @@ faq:
   <div class="container">
     <h2>Track your spacebar speed progress</h2>
 
-      ReflexLab saves your best run, your history, your trend graph, and your rank badges. Your
-      browser holds all of it and we never see your results.
+      The spacebar test keeps its own record, apart from the click tests.
 
     <div class="tips-grid grid-2x2 section-content">
       <div class="tip-card">
@@ -147,7 +145,7 @@ faq:
         </span>
         <h3>Best Speed</h3>
 
-          Your fastest run sits beside every new result. Beat it and the number updates on the spot.
+          Your fastest run at any length, in presses per second. Short runs score highest, so expect your best from a 5-second test.
 
       </div>
       <div class="tip-card">
@@ -156,7 +154,7 @@ faq:
         </span>
         <h3>Trend Graph</h3>
 
-          A graph of your last 20 runs shows whether you are climbing or having an off day.
+          Your last 20 runs. Switching from one thumb to two alternating fingers lifts the line in a single step, so note the day you change technique.
 
       </div>
       <div class="tip-card">
@@ -165,8 +163,7 @@ faq:
         </span>
         <h3>Run History</h3>
 
-          Every run logs its score, the rank you hit, and when you set it, so you can review a
-          session afterwards.
+          Each run's speed, rank, and time. Compare runs of the same length and technique, or the log mixes two different skills.
 
       </div>
       <div class="tip-card">
@@ -175,14 +172,12 @@ faq:
         </span>
         <h3>Ranks Achieved</h3>
 
-          Clear a tier and it stays checked off until you reset. Five to collect.
+          Five tiers, from under 5 presses a second to 12 and up. A cleared tier stays ticked until you reset.
 
       </div>
     </div>
     <div class="note">
-      <strong>Privacy note:</strong> Your browser stores all of this locally using localStorage. We
-      do not collect, transmit, or store your results. The Reset button in the toolbar clears
-      everything.
+      <strong>Privacy note:</strong> Your browser stores these runs locally and sends them nowhere. The toolbar's Reset button clears them.
     </div>
 
   </div>
@@ -198,7 +193,7 @@ faq:
         </span>
         <h3>Alternate two fingers</h3>
 
-          One thumb tops out around 7 presses per second. Two index fingers taking turns on the bar
+          Most people top out at 6 to 8 presses per second with one thumb. Two index fingers taking turns on the bar
           get most people past 10 within a few attempts. This is the single biggest change you can
           make.
 
@@ -229,7 +224,7 @@ faq:
         </span>
         <h3>Find a rhythm</h3>
 
-          A cadence you can hold beats a frantic opening that fades at second four. Longer durations
+          A cadence you can hold beats a frantic opening, because your rate starts to fall 7 to 9 seconds in. Longer durations
           punish the sprint start hardest.
 
       </div>
@@ -249,8 +244,7 @@ faq:
         </span>
         <h3>Warm up first</h3>
 
-          Cold hands run slow. Two throwaway runs before your real attempt are worth most of a press
-          per second.
+          Cold hands run slow. Do two throwaway runs before your real attempt.
 
       </div>
     </div>
@@ -297,16 +291,14 @@ faq:
       <div class="factor">
         <h3>Duration and fatigue</h3>
 
-          Five seconds measures your peak. Thirty or sixty seconds measures your forearm, and almost
-          everyone gives up a press or two per second by the end of a long run.
+          Five seconds measures your peak. Thirty or sixty seconds tests how well you hold a pace once the rate starts to fade.
 
       </div>
       <div class="factor">
         <h3>Polling rate</h3>
 
           A keyboard reports its state to your computer on a fixed interval, often every 8
-          milliseconds at 125Hz. Two presses inside a single interval can arrive as one event, which
-          caps the top end regardless of how fast your fingers move.
+          milliseconds at 125Hz. Each press and release needs at least two reports, so 125Hz caps you near 62 presses a second, far above any human hand. A standard keyboard costs you no presses.
 
       </div>
     </div>
@@ -361,10 +353,7 @@ faq:
       <details class="faq-item">
         <summary>Is the spacebar faster than clicking a mouse?</summary>
 
-          It depends on your hands and your hardware. The spacebar rewards alternating fingers,
-          while trained mouse techniques like jitter and butterfly clicking reach higher peaks.
-          Compare spacebar scores against other spacebar scores, since the two tests use different
-          muscles and different hardware.
+          It depends on your hands and your hardware. The spacebar gives two fingers room to take turns, and two index fingers get most people past 10 presses a second. Butterfly clicking alternates two fingers on one mouse button, and <a href="/guides/average-cps">lab data</a> puts that near 7.5 to 9 clicks a second. Compare spacebar scores against other spacebar scores, since the two tests use different muscles and different hardware.
 
       </details>
       <details class="faq-item">
@@ -376,11 +365,9 @@ faq:
 
       </details>
       <details class="faq-item">
-        <summary>How is my data stored?</summary>
+        <summary>Which test length should I pick?</summary>
 
-          Your browser stores everything (best spacebar speed, run history, trend, achieved ranks,
-          and settings) locally using localStorage. None of it reaches a server, so your results stay
-          private on your device and won't sync across browsers.
+          Five seconds measures your top speed. Thirty and 60 seconds measure how long you can hold a pace, and your rate fades as the run goes on. Pick one length for tracking progress, since scores from different lengths don't compare.
 
       </details>
     </div>

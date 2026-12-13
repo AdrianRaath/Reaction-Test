@@ -1,21 +1,21 @@
 ---
 faq:
   - question: 'What is a right click CPS test?'
-    answer: 'A right click CPS test measures how many times you can press your right mouse button per second over a fixed duration. It works like a normal CPS test, with two differences: only right clicks count, and the browser context menu is suppressed inside the test area so the menu never interrupts your run.'
+    answer: 'A test that measures how many times you can press your right mouse button per second over a fixed duration. It works like a normal CPS test, with two differences: only right clicks count, and the context menu is suppressed inside the test area so the menu never interrupts your run.'
   - question: 'What is a good right click CPS?'
-    answer: 'A good right click CPS is 7 or higher, though most people score lower with the right button than the left. Expect 5 to 7 CPS with normal clicking. The ring finger gets far less daily training than the index finger, so a right click score a full click per second below your left is normal.'
+    answer: 'A good right click CPS is 7 or higher, though most people score lower with the right button than the left. Expect 5 to 7 CPS with normal clicking. Your middle finger works the right button, and the index finger outpaces it in lab comparisons, so a right click score below your left is normal.'
   - question: 'Why is my right click slower than my left click?'
-    answer: 'Practice, mostly. Your index finger clicks thousands of times a day; the finger you right click with does a fraction of that, so it has less speed and less endurance. Grip matters too: claw and fingertip grips give the ring finger a better angle than a flat palm grip. With a week of short practice sessions, most people close the gap.'
+    answer: 'Mostly the finger. On a standard grip your middle finger works the right button, and the index finger outpaces it in lab tapping comparisons. It also gets far less daily use, since links, files, and game inputs go through the left button. Grip matters too: claw and fingertip grips give the middle finger a better angle than a flat palm grip, and short practice sessions help it catch up.'
   - question: "Why doesn't the right click menu open during the test?"
     answer: 'The test blocks the context menu inside the test area, so you can right click at full speed without a menu popping up every press. Outside the test area, right click behaves as normal.'
   - question: 'Can I take this test on a phone or trackpad?'
-    answer: "Phones and tablets have no right button, so taps don't score; use the regular CPS test on those devices instead. Trackpads work: a two-finger click or a press in the lower-right corner registers as a right click on most laptops, though a dedicated mouse is faster."
+    answer: "Phones and tablets have no right button, so taps don't score; use the CPS test on those devices instead. Trackpads work: a two-finger click or a press in the lower-right corner registers as a right click on most laptops, though a dedicated mouse is faster."
   - question: 'Does right click speed matter in games?'
     answer: 'In several. Minecraft PvP leans on right click for sword blocking, block placement, and bridging, and MOBAs like League of Legends issue every movement command with right click. If your right hand tires mid-fight, this is the number to train.'
   - question: 'How do I right click faster?'
     answer: 'Relax your hand and rest your wrist on the desk. Click with a light, quick tap from the knuckle rather than pressing through the switch, and keep a rhythm you can hold for the whole run. Claw grip helps most people, and a mouse with light switches registers fast presses more reliably. Practice in short sessions.'
-  - question: 'How is my data stored?'
-    answer: "Your browser stores everything (best CPS, run history, trend, achieved ranks, and settings) locally using localStorage. None of it reaches a server, so your results stay private on your device and won't sync across browsers."
+  - question: 'Do right click and left click use the same ranks?'
+    answer: 'Yes. The CPS, Kohi, and right click tests share one rank table, so 8 CPS earns Pro on any of them. Your index finger outpaces your middle finger, which does your right clicking, so the same rank takes more work here.'
 ---
 
 <section id="what-is" class="info-section">
@@ -27,9 +27,7 @@ faq:
       divided by the time. Only right clicks count. Left clicks do nothing, and the test area
       blocks the context menu so it never interrupts a run.
 
-      Most click tests only measure your index finger. Your right click finger does a fraction of
-      that work day to day, which is why right click scores run lower and why the number is worth
-      training on its own: games like Minecraft lean on right click for blocking and block
+      Most click tests only measure your index finger. Your middle finger works the right button, taps slower than your index finger in lab comparisons, and does a fraction of its work day to day. That is why right click scores run lower, and why the number is worth training on its own: games like Minecraft lean on right click for blocking and block
       placement, and MOBAs issue every move command with it.
 
       For the standard left-button version, use our <a href="/cps">CPS test</a>. For the fixed
@@ -81,7 +79,7 @@ faq:
     </ol>
     <div class="note">
       <strong>Note:</strong> Left clicks don't score. If nothing happens when you click, check that
-      you're using the right button, and on a trackpad use a two-finger click.
+      you're using the right button, and on a trackpad use a two-finger click. The <a href="/methodology#clock">methodology page</a> covers how the test counts each press and keeps the menu out of the way.
     </div>
 
   </div>
@@ -92,8 +90,7 @@ faq:
     <h2>What is a good right click CPS?</h2>
 
       A good right click CPS is 7 or higher. Most people land between 5 and 7 with the right
-      button, a click or so below their left-hand score, because the finger doing the work gets far
-      less daily practice. Scores fall into five tiers:
+      button, below their left button score, because the middle finger doing the work is slower than the index finger. Scores fall into five tiers:
 
     <div class="rank-table">
       <div class="rank-row elite">
@@ -104,7 +101,7 @@ faq:
       <div class="rank-row pro">
         <span class="rank-name">Pro</span>
         <span class="rank-range">8–9.9 CPS</span>
-        <span class="rank-desc">Very fast. Right-hand speed most players never reach.</span>
+        <span class="rank-desc">Very fast. Right click speed most players never reach.</span>
       </div>
       <div class="rank-row advanced">
         <span class="rank-name">Advanced</span>
@@ -134,27 +131,22 @@ faq:
   <div class="container">
     <h2>Why right click is slower than left click</h2>
 
-      Your index finger clicks thousands of times a day: every link, every file, every game input.
-      The finger on your right button does a fraction of that, so it starts with less speed and
-      less endurance. Testing both buttons usually shows a gap of 1 to 2 CPS.
+      On a standard grip your middle finger works the right button, and your index finger outpaces it in <a href="/guides/average-cps#hand-finger-and-age">lab tapping comparisons</a>. The index finger also does most of your clicking: every link, every file, every game input. Test both buttons at the same length to see your own gap.
 
-      Grip closes part of the gap. A claw or fingertip grip arches the fingers and gives the ring
-      finger a clean vertical tap. A flat palm grip stretches it across the button at an angle,
+      Grip closes part of the gap. A claw or fingertip grip arches the fingers and gives the middle finger a clean vertical tap. A flat palm grip stretches it across the button at an angle,
       which costs speed. Hardware plays a part too: right switches on some mice are heavier or
       mushier than the left, and switch weight you'd never notice in normal use shows up at speed.
 
-      The good news: an untrained finger improves fast. Short practice sessions over a week or two
-      raise most people's right click CPS by a full click per second.
+      An untrained finger still responds to practice. Run a few short sessions over a week and your trend graph will show how much it gains.
 
   </div>
 </section>
 
-<section id="tracking" class="info-section">
+<section id="tracking" class="info-section alt-bg">
   <div class="container">
     <h2>Track your right click progress</h2>
 
-      ReflexLab tracks your best CPS, run history, trend graph, and rank badges. Your browser
-      stores all of it; we never see your results.
+      Your right click record stays separate from your left click one. Run the <a href="/cps">CPS test</a> at the same length and you can track the gap between your two buttons.
 
     <div class="tips-grid grid-2x2 section-content">
       <div class="tip-card">
@@ -163,8 +155,7 @@ faq:
         </span>
         <h3>Best CPS</h3>
 
-          ReflexLab saves your fastest run and shows it beside every new result. Beat it and the
-          number updates on the spot.
+          Your fastest right click run at any duration. Short runs score highest, so compare it with a left click best of the same length.
 
       </div>
       <div class="tip-card">
@@ -173,8 +164,7 @@ faq:
         </span>
         <h3>Trend Graph</h3>
 
-          View a graph of your right click CPS across your last 20 runs. See at a glance whether
-          you're improving or having an off day.
+          Your last 20 runs. Hold one duration while you train so the line compares like with like.
 
       </div>
       <div class="tip-card">
@@ -183,8 +173,7 @@ faq:
         </span>
         <h3>Run History</h3>
 
-          A log of recent runs shows your CPS, the rank you hit, and when each run happened, so you
-          can review your sessions.
+          Each run's CPS, rank, and the time you set it. Practise a few days running and the log shows how fast an untrained finger catches up.
 
       </div>
       <div class="tip-card">
@@ -193,15 +182,12 @@ faq:
         </span>
         <h3>Ranks Achieved</h3>
 
-          Track which tiers you've reached. Once you hit a rank it stays checked off until you
-          reset. Aim to unlock all five.
+          The left click table, on purpose. Advanced takes 7 CPS here, the same as on the CPS and Kohi tests.
 
       </div>
     </div>
     <div class="note">
-      <strong>Privacy note:</strong> Your results are stored locally in your browser using
-      localStorage. We don't collect, transmit, or store your results. Use the Reset button in the
-      toolbar to clear everything.
+      <strong>Privacy note:</strong> No right click result leaves your browser. The Reset button in the toolbar deletes them all.
     </div>
 
   </div>
@@ -274,19 +260,13 @@ faq:
       <details class="faq-item">
         <summary>What is a good right click CPS?</summary>
 
-          7 or higher, though most people score lower with the right button than the left. Expect 5
-          to 7 CPS with normal clicking. The finger you right click with gets far less daily
-          training than your index finger, so a score a full click per second below your left is
-          normal.
+          A good right click CPS is 7 or higher, though most people score lower with the right button than the left. Expect 5 to 7 CPS with normal clicking. Your middle finger works the right button, and the index finger outpaces it in lab comparisons, so a right click score below your left is normal.
 
       </details>
       <details class="faq-item">
         <summary>Why is my right click slower than my left click?</summary>
 
-          Practice, mostly. Your index finger clicks thousands of times a day; your right click
-          finger does a fraction of that, so it has less speed and less endurance. Grip matters
-          too: claw and fingertip grips give the ring finger a better angle than a flat palm grip.
-          With a week of short practice sessions, most people close the gap.
+          Mostly the finger. On a standard grip your middle finger works the right button, and the index finger outpaces it in <a href="/guides/average-cps#hand-finger-and-age">lab tapping comparisons</a>. It also gets far less daily use, since links, files, and game inputs go through the left button. Grip matters too: claw and fingertip grips give the middle finger a better angle than a flat palm grip, and short practice sessions help it catch up.
 
       </details>
       <details class="faq-item">
@@ -324,11 +304,9 @@ faq:
 
       </details>
       <details class="faq-item">
-        <summary>How is my data stored?</summary>
+        <summary>Do right click and left click use the same ranks?</summary>
 
-          Your browser stores everything (best CPS, run history, trend, achieved ranks, and
-          settings) locally using localStorage. None of it reaches a server, so your results stay
-          private on your device and won't sync across browsers.
+          Yes. The CPS, Kohi, and right click tests share one rank table, so 8 CPS earns Pro on any of them. <a href="/guides/average-cps#hand-finger-and-age">Your index finger outpaces your middle finger</a>, which does your right clicking, so the same rank takes more work here.
 
       </details>
     </div>

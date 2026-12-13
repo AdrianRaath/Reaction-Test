@@ -1,0 +1,321 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/article.css';
+
+// The home for how the tests measure (CONTENT-POLISH-PLAN.md §1, alignment
+// rule). Statistics live in the guides: this page describes methods and links
+// to the guide that sources a number rather than restating it. When a guide,
+// a tool page, or a tool's code changes something described here, update this
+// page in the same pass.
+
+const TITLE = 'Methodology: How ReflexLab Measures | ReflexLab';
+const DESCRIPTION =
+  'How ReflexLab times each test, what your screen, mouse, and browser add to a score, where every rank table comes from, and how the guides are sourced.';
+
+// Bump by hand when the page's content changes, and only then (same rule as
+// the privacy policy's date).
+const LAST_UPDATED = '13 December 2026';
+
+const EMAIL = 'hello@reflexlab.co';
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} path="/methodology" topbarLabel="Methodology">
+  <article class="article-container">
+    <header class="article-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumbs-separator">/</span>
+        <span class="breadcrumbs-current">Methodology</span>
+      </nav>
+      <h1 class="article-title">How ReflexLab Measures</h1>
+      <p class="article-subtitle">
+        What each test times, what it can't see, and where the ranks come from.
+      </p>
+      <p class="article-updated">Last updated {LAST_UPDATED}</p>
+    </header>
+
+    <div class="article-content">
+      <p class="article-intro">
+        Every ReflexLab score comes from code running in your browser, on your own screen, mouse,
+        and keyboard. You can't watch that code work, but you can check what each test times, what
+        your hardware adds on top, and how we chose the numbers behind every rank.
+      </p>
+
+      <section class="article-section" id="clock">
+        <h2>How the Clock Works</h2>
+        <p>
+          Every timed test reads <code>performance.now()</code>, the browser's clock for measuring
+          intervals. It never jumps when your computer syncs its time of day, so a round can't gain
+          or lose time partway through.
+        </p>
+        <p>
+          The reaction tests stamp that clock twice. The first stamp lands in the same step that
+          turns the box green or puts out the F1 lights. The second lands as soon as your response
+          reaches the page, before any other work. Your score is the gap between the two, rounded to
+          the nearest millisecond, and a session's score is the average of its rounds.
+        </p>
+
+        <div class="article-table-wrapper">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th scope="col">Test</th>
+                <th scope="col">The clock starts</th>
+                <th scope="col">Your score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/">Reaction time</a></td>
+                <td>The box turns green</td>
+                <td>Average time to your click, tap, or spacebar press</td>
+              </tr>
+              <tr>
+                <td><a href="/audio-reaction-time-test">Audio reaction time</a></td>
+                <td>The beep reaches your speakers</td>
+                <td>Average time to your response</td>
+              </tr>
+              <tr>
+                <td><a href="/f1-reaction-time-test">F1 start</a></td>
+                <td>All five lights go out</td>
+                <td>Average time to your response</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="/cps">CPS</a>, <a href="/kohi-click-test">Kohi</a>, and{' '}
+                  <a href="/right-click-cps-test">right click</a>
+                </td>
+                <td>Your first click</td>
+                <td>Clicks divided by the test's length</td>
+              </tr>
+              <tr>
+                <td><a href="/spacebar-speed-test">Spacebar speed</a></td>
+                <td>Your first press</td>
+                <td>Presses divided by the test's length</td>
+              </tr>
+              <tr>
+                <td><a href="/aim-trainer">Aim trainer</a></td>
+                <td>Your click on the starter target</td>
+                <td>Targets per second × accuracy × 100</td>
+              </tr>
+              <tr>
+                <td><a href="/memory-test">Visual memory</a></td>
+                <td>No clock</td>
+                <td>The last level you finished</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The click tests count a click the moment the button goes down, and the spacebar test
+          counts a press the moment the key goes down. The right click test scores only the right
+          button and keeps the context menu from opening inside the test area. The spacebar test
+          ignores the repeat presses your system fires while you hold a key, so a held bar scores
+          nothing after the first press.
+        </p>
+
+        <h3 id="input">When a Reaction Registers</h3>
+        <p>
+          The reaction, audio, and F1 tests work differently. On those, a mouse click registers when
+          you release the button, and a tap when your finger lifts. The first version of the
+          reaction test worked this way, and changing it now would shift every score already saved.
+          Spacebar mode registers the moment the key goes down, so it can read faster than the
+          mouse. Compare scores from one input method with each other.
+        </p>
+
+        <h3>False Starts</h3>
+        <p>
+          Each reaction test throws out a response that comes too early. Click before the green on
+          the reaction test, or move before lights-out on the F1 test, and that round is void; you
+          run it again. The audio test also voids any response within 100 ms of the beep, the same
+          line World Athletics uses at sprint starts, because a response that fast is a guess.
+        </p>
+
+        <h3 id="audio">How the Audio Test Removes Its Own Delay</h3>
+        <p>
+          Your browser asks for a sound tens of milliseconds before your speakers play it. Start the
+          clock at the request and you would pay for that gap. The audio test schedules the beep on
+          the browser's audio clock, reads the playback delay the browser reports, and starts timing
+          when the sound reaches your speakers. The results screen shows how much delay it removed.
+        </p>
+        <p>
+          Bluetooth headphones add delay that your system never reports, and that part stays in your
+          score. Test with wired headphones or your device's own speakers.
+        </p>
+
+        <h3 id="aim">How the Aim Trainer Keeps Runs Comparable</h3>
+        <p>
+          Each target's size is a fixed share of the arena's width, held within a range that keeps
+          it tappable, and each one appears within a set distance of the last, so every run asks for
+          roughly the same cursor travel. Style and color change how a target looks; the hitbox
+          stays the same. The score multiplies speed by accuracy, so every miss pulls it down.
+        </p>
+      </section>
+
+      <section class="article-section" id="setup">
+        <h2>What Your Setup Adds</h2>
+        <p>
+          The clock sees only what happens inside the browser. Your equipment adds time on both
+          sides of it, and none of that time shows up as a separate number:
+        </p>
+        <ul class="article-list">
+          <li>
+            <strong>Your screen.</strong> A color change waits for the next refresh, and then the panel
+            takes time to draw it. At 60 Hz the screen redraws every 16.7 ms, so the green can appear
+            up to a full frame after the clock starts.
+          </li>
+          <li>
+            <strong>Your mouse, keyboard, or touchscreen.</strong> Each one takes time to sense a press
+            and report it. Bluetooth mice add more delay than a wired mouse or a gaming-grade wireless
+            one with its own dongle.
+          </li>
+          <li>
+            <strong>Your computer.</strong> A busy machine handles your click late, and the clock stamps
+            the moment the page receives it.
+          </li>
+          <li>
+            <strong>Your headphones.</strong> Wireless audio adds delay the audio test can't detect.
+          </li>
+        </ul>
+        <p>
+          These delays explain why browser scores read higher than lab averages, and why your phone
+          and your desktop give different numbers. The reaction time guide's section on <a
+            href="/guides/how-to-improve-reaction-time#4-your-hardware-is-part-of-your-score"
+            >hardware</a
+          > puts figures on each link in that chain, and the aim guide covers <a
+            href="/guides/how-to-improve-aim-on-pc#3-frame-rate-reach-60-before-you-upgrade"
+            >frame rate and refresh rate</a
+          >.
+        </p>
+        <p>
+          ReflexLab doesn't subtract a guessed device delay from the visual tests, because a web
+          page can't measure your hardware. The audio test is the exception, since browsers report
+          their own audio delay. Compare each score against your own history on the same setup,
+          where the same delays sit inside every run.
+        </p>
+        <p>
+          A browser test can't stand in for a clinical one. If your reaction time or memory worries
+          you, talk to a doctor.
+        </p>
+      </section>
+
+      <section class="article-section" id="ranks">
+        <h2>Where the Ranks Come From</h2>
+        <p>
+          No rank is a percentile. Your scores never leave your browser, so ReflexLab has no pool of
+          results to rank you against. Each table is a fixed set of steps, and we set them in three
+          ways.
+        </p>
+
+        <h3>Built on a Study: Audio Reaction Time</h3>
+        <p>
+          The audio test's table is built around the largest latency-corrected online study we
+          found, whose average falls inside Intermediate. Pro reaches the reaction times of
+          sprinters at world championships, and Elite sits near the fastest reactions researchers
+          have recorded. The audio test's <a href="/audio-reaction-time-test#good-score"
+            >ranking section</a
+          > names each study.
+        </p>
+
+        <h3>Checked Against Research: Reaction Time and Clicks</h3>
+        <p>
+          The reaction test's tiers date from the first version of ReflexLab. We have since checked
+          them against the studies in our guides: the lab average for young adults falls in
+          Advanced, and typical online medians fall in Intermediate. The <a
+            href="/guides/average-reaction-time-by-age">reaction time by age guide</a
+          > has the numbers.
+        </p>
+        <p>
+          No study has measured mouse clicks per second in a general sample, so the CPS, Kohi, and
+          right click tests share one table that we set ourselves. We checked it against
+          finger-tapping research: the one-finger lab averages fall in Intermediate, a keyboard
+          tapping result falls in Advanced, and Pro starts past the speed most tapping studies treat
+          as the one-hand limit. The <a href="/guides/average-cps#what-counts-as-a-good-cps"
+            >average CPS guide</a
+          > walks through each comparison.
+        </p>
+
+        <h3>Set by Design: Spacebar and Aim</h3>
+        <p>
+          We found no study of spacebar pressing speed, so its table is our own. It sits higher than
+          the click table because alternating two fingers on the bar raises the ceiling.
+        </p>
+        <p>
+          The aim score is ReflexLab's own formula, so no outside data can band it. We set its table
+          so a typical first run lands in Intermediate.
+        </p>
+
+        <h3>Milestones Instead of Ranks: F1 and Memory</h3>
+        <p>
+          The F1 start test and the visual memory test mark milestones: checkpoints you have either
+          reached or not reached yet. Ranks would need population data, and we found no published
+          study that times people on a lights-out start with a random hold. The memory test places a
+          checkpoint every five levels, from 5 to 25.
+        </p>
+
+        <h3>Why the Thresholds Stay Put</h3>
+        <p>
+          Every tier and milestone takes real improvement to clear. Once players hold a rank, its
+          threshold stays where it is: if new research moves an average, we update the text around
+          the table and leave the thresholds alone, so a rank you earned last year means what it
+          meant then.
+        </p>
+      </section>
+
+      <section class="article-section" id="sources">
+        <h2>How the Guides Are Sourced</h2>
+        <p>
+          Each figure in a <a href="/guides">guide</a> traces to a published study, numbered in the text
+          and listed with a link under Sources at the end. Before a number goes in, we read the paper
+          it comes from, and a claim carried over from an older draft gets the same check as a new one.
+        </p>
+        <p>
+          When the research runs out, the guide says so. The average CPS guide states that no study
+          has measured mouse clicks per second in a general sample, instead of repeating the figures
+          that circulate online. When a chart sets separate studies side by side, it names each
+          sample, so you can see what the comparison can't separate.
+        </p>
+        <p>
+          The test pages quote the guides' figures word for word or link to them, so each number has
+          one home. When a new guide's research changes a figure, the test pages and this page
+          change in the same update.
+        </p>
+      </section>
+
+      <section class="article-section" id="corrections">
+        <h2>Corrections</h2>
+        <p>
+          If a test times something wrong or a guide misreads a study, email <a
+            href={`mailto:${EMAIL}`}>{EMAIL}</a
+          >. Name the page and the claim, and include the source that contradicts it if you have
+          one. We check each report against the studies the page cites.
+        </p>
+        <p>
+          A fix that changes a figure goes everywhere the figure appears: the guide, each test page
+          that quotes it, and this page. The date at the top of this page moves whenever its content
+          does. For bugs, the <a href="/contact">contact page</a> lists the details that help us reproduce
+          the problem.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-updated {
+    margin-block-start: var(--space-sm);
+    font-size: var(--text-label-size);
+    color: var(--ink-muted);
+  }
+
+  .article-content code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    color: var(--ink-primary);
+    background: var(--panel-02);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.35em;
+  }
+</style>

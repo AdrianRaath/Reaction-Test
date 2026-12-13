@@ -250,6 +250,13 @@ From `[slug].astro` + the registry, with zero per-guide work:
 - [ ] Sources: every superscript resolves to the right `#source-N`; every URL
       fetched and alive; numbering follows first appearance.
 - [ ] Stop-slop scoring pass on the final prose (target ≥35/50).
+- [ ] Alignment (standing rule, CONTENT-POLISH-PLAN.md §1). Grep
+      `src/content` and `src/pages` for every figure and claim the guide
+      makes. Where the new research corrects or sharpens a tool page or
+      `/methodology` (including a rank table's footing in its "Where the
+      Ranks Come From" section), update them in the same release and bump
+      the methodology page's `LAST_UPDATED`. Never move a rank threshold to
+      match; change the copy.
 - [ ] Desktop eyeball at ~1440px: figures, TOC alignment, header.
 - [ ] **True mobile eyeball** at 375px and 320px. Headless Edge on this
       machine enforces a ~500px window floor — render the page inside a

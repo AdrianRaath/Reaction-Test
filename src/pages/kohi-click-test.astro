@@ -108,7 +108,7 @@ const checklistRanks = [...(kohiTool.ranks ?? [])].reverse();
             <div class="result-time-row">
               <span class="result-time readout" id="kohi-final">0.0</span>
               <span class="result-unit">CPS</span>
-              <span class="rank-badge" id="kohi-rank-label">Advanced</span>
+              <span class="rank-badge" id="kohi-rank-label"></span>
             </div>
             <p class="kohi-result-meta" id="kohi-result-meta">0 clicks in 10s</p>
             <p class="kohi-best-flag" id="kohi-best-flag" hidden>
@@ -116,9 +116,7 @@ const checklistRanks = [...(kohiTool.ranks ?? [])].reverse();
             </p>
           </div>
 
-          <p class="result-message" id="kohi-message">
-            Nice pace. Keep practicing to climb the ranks.
-          </p>
+          <p class="result-message" id="kohi-message"></p>
 
           <button class="btn btn-try-again" id="kohi-try-again" type="button">Try Again</button>
         </div>

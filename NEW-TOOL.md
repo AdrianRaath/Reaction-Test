@@ -239,6 +239,14 @@ mode, and announces state changes through a `visually-hidden`
       usable, top bar intact.
 - [ ] SEO block review: authored title (no suffix), description, canonical =
       `https://reflexlab.co/<slug>`, FAQ JSON-LD parses.
+- [ ] Each frontmatter FAQ matches its visible `<details>` answer word for
+      word (links aside); the JSON-LD must say what the page says.
+- [ ] Alignment (standing rule, CONTENT-POLISH-PLAN.md §1): every figure on
+      the page matches the guide that sources it, or links to it. Add the
+      tool to `/methodology`: its row in the "What each test times" table,
+      anything special about how it measures, and where its rank table or
+      milestones come from. Link the methodology page from the tool's
+      "How it works" section.
 
 ## Don'ts
 

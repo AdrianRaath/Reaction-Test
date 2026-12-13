@@ -27,7 +27,7 @@ function sitemap() {
           if (path === '/') return '1.0';
           if (path === '/guides') return '0.8';
           if (path.startsWith('/guides/')) return '0.7';
-          if (path === '/about' || path === '/contact') return '0.5';
+          if (path === '/about' || path === '/methodology' || path === '/contact') return '0.5';
           if (path === '/privacy') return '0.3';
           return '0.9'; // depth-1 tool pages
         };

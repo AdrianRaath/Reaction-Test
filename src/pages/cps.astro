@@ -122,7 +122,7 @@ const checklistRanks = [...(cpsTool.ranks ?? [])].reverse();
             <div class="result-time-row">
               <span class="result-time readout" id="cps-final">0.0</span>
               <span class="result-unit">CPS</span>
-              <span class="rank-badge" id="cps-rank-label">Advanced</span>
+              <span class="rank-badge" id="cps-rank-label"></span>
             </div>
             <p class="cps-result-meta" id="cps-result-meta">0 clicks in 5s</p>
             <p class="cps-best-flag" id="cps-best-flag" hidden>
@@ -130,9 +130,7 @@ const checklistRanks = [...(cpsTool.ranks ?? [])].reverse();
             </p>
           </div>
 
-          <p class="result-message" id="cps-message">
-            Nice pace. Keep practicing to climb the ranks.
-          </p>
+          <p class="result-message" id="cps-message"></p>
 
           <button class="btn btn-try-again" id="cps-try-again" type="button">Try Again</button>
         </div>

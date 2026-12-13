@@ -1,25 +1,25 @@
 ---
 faq:
   - question: "What's the average reaction time?"
-    answer: 'The average visual reaction time for adults is approximately 250 milliseconds. However, this varies based on age, alertness, and other factors. Young adults in optimal conditions typically score between 200-230ms. Professional gamers and athletes often achieve times under 180ms through practice and optimal setups.'
+    answer: 'In lab conditions, healthy young adults average around 218 ms. Browser tests read higher, because your screen, mouse, and browser add their own delay, and typical online medians sit near 273 ms. Age matters less than you might expect: the lab averages for your early 20s and your early 60s sit only 21 ms apart.'
   - question: 'Is this test accurate on mobile devices?'
-    answer: "Mobile devices generally have higher touch latency than desktop setups with gaming mice. You can expect your mobile scores to be 20-50ms slower than on a proper desktop setup. The test is still useful for tracking your personal progress on mobile, but don't directly compare mobile and desktop results."
+    answer: "Mobile devices generally have higher touch latency than desktop setups with gaming mice. When researchers tested 26 popular smartphones with a robot, input and display delay ranged from 35 to 140 ms depending on the model. The test is still useful for tracking your personal progress on mobile, but don't directly compare mobile and desktop results."
   - question: 'Why did I get a "Too soon!" message?'
     answer: 'You clicked or pressed a key before the green "GO" signal appeared. That counts as a false start. The test uses random delays to prevent anticipation. React to the actual stimulus rather than guessing when it will appear. Take a breath and wait for the green screen.'
   - question: 'Does monitor refresh rate affect my score?'
     answer: 'Yes. A 60Hz monitor only updates 60 times per second, adding up to 16.7ms of latency before you even see the stimulus. A 144Hz monitor reduces this to ~7ms, and 240Hz to ~4ms. For the most accurate results, use the highest refresh rate monitor available to you.'
   - question: 'Is keyboard or mouse input faster?'
-    answer: 'In general, the difference is minimal and depends on your personal preference and hardware. Some studies suggest keyboard can be marginally faster due to shorter key travel, but a quality gaming mouse with a high polling rate can match or beat keyboard input. Use whichever feels more natural to you.'
+    answer: 'On this test, spacebar mode can read faster. It registers the moment the key goes down, while a mouse click registers when you release the button. Your hardware adds its own delay on top, and a Bluetooth mouse adds more than a wired one. Pick one input method and compare your scores within it.'
   - question: 'How can I test my reaction time consistently?'
-    answer: "For consistent results: test at the same time of day, use the same device and setup, ensure you're well-rested, do a few warm-up rounds first, and use the same delay settings. Run multiple rounds (5-10) and focus on your average rather than single attempts. Environmental factors like lighting and noise should also be consistent."
+    answer: "For consistent results: test at the same time of day, use the same device and setup, ensure you're well-rested, warm up with a couple of minutes of light exercise, and use the same delay settings. Run multiple rounds (5-10) and focus on your average rather than single attempts. Environmental factors like lighting and noise should also be consistent."
   - question: 'Can I improve my reaction time with practice?'
-    answer: 'Yes, to a degree. While your baseline reaction time is partly genetic, regular practice can improve your scores by 10-20%. Check out our guide to improving reaction time for proven techniques. You can also train game-specific reactions that combine prediction, pattern recognition, and motor skills, which is often more valuable than raw reaction speed.'
+    answer: 'Yes, to a degree. While your baseline reaction time is partly genetic, three days of practice on a simple response task shortened reaction times in 14 of 15 participants in one study. Check out our guide to improving reaction time for proven techniques. You can also train game-specific reactions that combine prediction, pattern recognition, and motor skills, which is often more valuable than raw reaction speed.'
   - question: 'How is my data stored?'
     answer: "Your browser stores your results (personal best, session history, achieved ranks, and settings) locally using localStorage. None of it reaches a server, so your results stay private on your device. This also means your data won't sync across different browsers or devices."
   - question: 'How do I reset my progress?'
     answer: 'Click the Reset button in the toolbar above the test area. This will open a confirmation dialog. Confirming will clear your personal best, session history, trend graph data, and achieved ranks. Your settings (test count, delay range, input method, sound) will be preserved.'
   - question: "What's the difference between mouse and spacebar input?"
-    answer: "You can choose your preferred input method in the settings. Mouse click mode requires clicking inside the test area, while spacebar mode lets you react by pressing the spacebar. Spacebar can be slightly faster for some users since there's no mouse movement involved. The test instructions will adapt to show which input to use."
+    answer: 'You can choose your preferred input method in the settings. Mouse click mode requires clicking inside the test area, while spacebar mode lets you react by pressing the spacebar. The two register at different moments, which is why spacebar scores can read faster. The test instructions will adapt to show which input to use.'
   - question: 'What do the different delay ranges mean?'
     answer: 'The delay range determines how long you wait before the green signal appears. Shorter ranges (1-3s) keep you more alert but are more predictable. Longer ranges (3-8s) test your sustained focus and prevent timing-based anticipation. Choose based on whether you want quick practice or a more challenging test of concentration.'
 ---
@@ -34,8 +34,7 @@ faq:
 
 
       Gamers feel the difference first. A flick shot in an FPS or a parry in a fighting game comes
-      down to tens of milliseconds, and professional esports players hold reaction times under 180ms
-      through regular practice and low-latency setups.
+      down to tens of milliseconds, and competitive players chase every one of them with practice and low-latency setups.
 
 
       Sports scientists and driving examiners use the same measurement to assess processing speed
@@ -89,7 +88,7 @@ faq:
     <div class="note">
       <strong>Note:</strong> If you react before the green signal appears, you'll get a "Too soon!"
       warning and need to retry that round. This prevents guessing and ensures accurate
-      measurements.
+      measurements. The <a href="/methodology#clock">methodology page</a> explains how each round is timed and what your screen adds.
     </div>
 
   </div>
@@ -99,8 +98,9 @@ faq:
   <div class="container">
     <h2>What is a good reaction time?</h2>
 
-      A good reaction time on a visual test is under 250ms. The adult average sits around 250ms, and
-      competitive gamers push below 200ms. Scores fall into five tiers:
+      A good reaction time on a visual test is under 250ms. Typical online medians sit near 273ms, so
+      an average under 250 beats the typical tester, and lab studies put healthy young adults around
+      218ms. Scores fall into five tiers:
 
     <div class="rank-table">
       <div class="rank-row elite">
@@ -131,8 +131,8 @@ faq:
     </div>
     <p>Your score shifts with age and alertness, and device latency adds milliseconds on top.</p>
 
-      ReflexLab's tiers come from widely reported averages in human reaction time studies and
-      large-scale online testing data.
+      ReflexLab checks these tiers against reaction time studies and large-scale online data. The
+      <a href="/methodology#ranks">methodology page</a> explains how each rank table was set.
 
 
       This test isn't a medical measurement, but it gives you a reliable benchmark for your reaction
@@ -145,8 +145,7 @@ faq:
   <div class="container">
     <h2>Track your reaction time progress</h2>
 
-      ReflexLab tracks your personal best, session history, trend graph, and rank badges. Your
-      browser stores all of it; we never see your results.
+      Each session you finish feeds the four panels under the test. Your browser keeps them, so they are waiting the next time you visit.
 
     <div class="tips-grid grid-2x2 section-content">
       <div class="tip-card">
@@ -155,8 +154,7 @@ faq:
         </span>
         <h3>Personal Best</h3>
 
-          ReflexLab saves your fastest session average and displays it beside every new result. Beat
-          it and the number updates on the spot.
+          Your fastest session average. A session runs five rounds by default, so one lucky click can't set your best on its own.
 
       </div>
       <div class="tip-card">
@@ -165,8 +163,7 @@ faq:
         </span>
         <h3>Trend Graph</h3>
 
-          View a graph of your average reaction times across your last 20 sessions. See at a glance
-          whether you're improving or having an off day.
+          Your last 20 session averages, plotted. A bad night's sleep can drag down one session; the line shows whether practice is moving your average.
 
       </div>
       <div class="tip-card">
@@ -175,8 +172,7 @@ faq:
         </span>
         <h3>Session History</h3>
 
-          A detailed log of your recent sessions shows your average time, rank achieved, and when
-          each session was completed. Scroll through to review your past performances.
+          Your last 50 sessions, each with its average, rank, and the time you ran it. Keep to one device and one input method, since a phone score and a desktop score are different measurements.
 
       </div>
       <div class="tip-card">
@@ -185,8 +181,7 @@ faq:
         </span>
         <h3>Ranks Achieved</h3>
 
-          Track which rank tiers you've hit. Once you reach a rank, it stays checked until you reset
-          your data. Aim to unlock all five ranks from Beginner to Elite.
+          Five tiers, from Beginner at 350ms and above to Elite under 150ms. Clear one and it stays ticked, whatever your next session brings.
 
       </div>
     </div>
@@ -223,8 +218,7 @@ faq:
         </span>
         <h3>Warm up before testing</h3>
 
-          Do a few practice rounds before measuring your real score. Cold starts often produce
-          slower times.
+          Two minutes of jumping jacks or a brisk walk before you test speeds up your reactions. A meta-analysis of 113 studies found the effect right after a single bout of exercise.
 
       </div>
       <div class="tip-card">
@@ -260,7 +254,7 @@ faq:
         <h3>Time your caffeine</h3>
 
           <a href="/guides/how-caffeine-affects-reaction-time">Moderate caffeine</a> improves
-          alertness and reaction time. Too much causes jitters that slow you back down.
+          alertness and reaction time. In one trial, three cups did no better than one, and the extra caffeine raised the odds of jitters.
 
       </div>
     </div>
@@ -275,16 +269,13 @@ faq:
       <div class="factor">
         <h3>Age</h3>
 
-          Reaction time typically peaks in your early 20s and gradually slows with age. However,
-          experienced older gamers often compensate with better game sense and positioning.
+          Reaction time typically peaks in your early 20s and gradually slows with age. Experienced older players make up ground, though: in a <a href="/guides/average-reaction-time-by-age">study of StarCraft players</a>, they held their own in matches through better use of shortcuts and command keys.
 
       </div>
       <div class="factor">
         <h3>Fatigue & stress</h3>
 
-          Mental and physical exhaustion slow your reaction speed. Even
-          <a href="/guides/how-sleep-affects-reaction-time">poor sleep</a> can add 20-30ms to your
-          reaction time. Stress hormones can help in short bursts but chronic stress degrades
+          Mental and physical exhaustion slow your reaction speed. <a href="/guides/how-sleep-affects-reaction-time">A night without sleep</a> impairs you about as much as a blood alcohol level of 0.10%. Stress hormones can help in short bursts but chronic stress degrades
           performance.
 
       </div>
@@ -292,8 +283,7 @@ faq:
         <h3>Device latency</h3>
 
           Your monitor's response time, input lag, mouse polling rate, and even USB port type all
-          add milliseconds to your measured reaction time. A 60Hz monitor adds ~16ms of delay
-          compared to a 240Hz display.
+          add milliseconds to your measured reaction time. At 60Hz your screen redraws every 16.7ms, so the change can appear up to a full frame late; at 240Hz a frame lasts about 4ms.
 
       </div>
       <div class="factor">
@@ -330,17 +320,16 @@ faq:
       <details class="faq-item">
         <summary>What's the average reaction time?</summary>
 
-          The average visual reaction time for adults is approximately 250 milliseconds. However,
-          this varies based on age, alertness, and other factors. Young adults in optimal conditions
-          typically score between 200-230ms. Professional gamers and athletes often achieve times
-          under 180ms through practice and optimal setups.
+          In lab conditions, healthy young adults average around 218 ms. Browser tests read higher,
+          because your screen, mouse, and browser add their own delay, and typical online medians sit
+          near 273 ms. Age matters less than you might expect: the <a href="/guides/average-reaction-time-by-age">lab averages for your early 20s and your early 60s</a> sit only 21 ms apart.
 
       </details>
       <details class="faq-item">
         <summary>Is this test accurate on mobile devices?</summary>
 
           Mobile devices generally have higher touch latency than desktop setups with gaming mice.
-          You can expect your mobile scores to be 20-50ms slower than on a proper desktop setup. The
+          When researchers tested 26 popular smartphones with a robot, input and display delay ranged from 35 to 140 ms depending on the model. The
           test is still useful for tracking your personal progress on mobile, but don't directly
           compare mobile and desktop results.
 
@@ -364,17 +353,17 @@ faq:
       <details class="faq-item">
         <summary>Is keyboard or mouse input faster?</summary>
 
-          In general, the difference is minimal and depends on your personal preference and
-          hardware. Some studies suggest keyboard can be marginally faster due to shorter key
-          travel, but a quality gaming mouse with a high polling rate can match or beat keyboard
-          input. Use whichever feels more natural to you.
+          On this test, spacebar mode can read faster. It registers the moment the key goes down,
+          while a mouse click registers when you release the button. Your hardware adds its own
+          delay on top, and a Bluetooth mouse adds more than a wired one. Pick one input method and
+          compare your scores within it.
 
       </details>
       <details class="faq-item">
         <summary>How can I test my reaction time consistently?</summary>
 
           For consistent results: test at the same time of day, use the same device and setup,
-          ensure you're well-rested, do a few warm-up rounds first, and use the same delay settings.
+          ensure you're well-rested, warm up with a couple of minutes of light exercise, and use the same delay settings.
           Run multiple rounds (5-10) and focus on your average rather than single attempts.
           Environmental factors like lighting and noise should also be consistent.
 
@@ -382,8 +371,7 @@ faq:
       <details class="faq-item">
         <summary>Can I improve my reaction time with practice?</summary>
 
-          Yes, to a degree. While your baseline reaction time is partly genetic, regular practice
-          can improve your scores by 10-20%. Check out our
+          Yes, to a degree. While your baseline reaction time is partly genetic, three days of practice on a simple response task shortened reaction times in 14 of 15 participants in one study. Check out our
           <a href="/guides/how-to-improve-reaction-time">guide to improving reaction time</a>
           for proven techniques. You can also train game-specific reactions that combine prediction,
           pattern recognition, and motor skills, which is often more valuable than raw reaction
@@ -413,8 +401,8 @@ faq:
 
           You can choose your preferred input method in the settings. Mouse click mode requires
           clicking inside the test area, while spacebar mode lets you react by pressing the
-          spacebar. Spacebar can be slightly faster for some users since there's no mouse movement
-          involved. The test instructions will adapt to show which input to use.
+          spacebar. The two register at different moments, which is why spacebar scores can read
+          faster. The test instructions will adapt to show which input to use.
 
       </details>
       <details class="faq-item">
@@ -436,7 +424,7 @@ faq:
     <div class="disclaimer">
       <strong>Disclaimer:</strong> This reaction time test is for entertainment and personal
       tracking purposes. Results are affected by your device's hardware, browser performance, and
-      network conditions. For scientific or medical assessments, please use calibrated laboratory
+      display refresh rate. For scientific or medical assessments, please use calibrated laboratory
       equipment.
     </div>
   </div>

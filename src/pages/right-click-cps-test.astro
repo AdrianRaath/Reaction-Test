@@ -129,7 +129,7 @@ const checklistRanks = [...(rightClickTool.ranks ?? [])].reverse();
             <div class="result-time-row">
               <span class="result-time readout" id="rclick-final">0.0</span>
               <span class="result-unit">CPS</span>
-              <span class="rank-badge" id="rclick-rank-label">Advanced</span>
+              <span class="rank-badge" id="rclick-rank-label"></span>
             </div>
             <p class="rclick-result-meta" id="rclick-result-meta">0 clicks in 5s</p>
             <p class="rclick-best-flag" id="rclick-best-flag" hidden>
@@ -137,9 +137,7 @@ const checklistRanks = [...(rightClickTool.ranks ?? [])].reverse();
             </p>
           </div>
 
-          <p class="result-message" id="rclick-message">
-            Nice pace. Keep practicing to climb the ranks.
-          </p>
+          <p class="result-message" id="rclick-message"></p>
 
           <button class="btn btn-try-again" id="rclick-try-again" type="button">Try Again</button>
         </div>

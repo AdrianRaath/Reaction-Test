@@ -1,21 +1,21 @@
 ---
 faq:
   - question: 'What is a good aim trainer score?'
-    answer: 'On this aim trainer, most people score between 100 and 160 on their first few runs, which lands in the Intermediate tier. A score above 160 is above average, 220+ is fast, precise aiming, and 300+ takes the kind of flick speed and accuracy you see from experienced FPS players. Your score improves fast in the first week of practice.'
+    answer: 'On this aim trainer, most people score between 100 and 160 on their first few runs, which lands in the Intermediate tier. A score above 160 is above average, 220+ is experienced FPS-player territory, and 300+ takes about 320 ms per target at 97% accuracy. In one study, 10 minutes of practice a day made players faster within three days.'
   - question: 'How is the aim score calculated?'
-    answer: 'Score = targets per second × accuracy × 100. Hit 30 targets in 15 seconds at 90% accuracy and you get 2.0 targets per second × 0.90 × 100 = 180. Speed and precision both count: misses drag the accuracy term down, and slow, careful aiming drags the speed term down. The best scores come from clean, fast flicks.'
+    answer: 'Score = targets per second × accuracy × 100. Hit 30 targets in 15 seconds at 90% accuracy and you get 2.0 × 0.90 × 100 = 180. Misses drag the accuracy term down, and slow, careful aiming drags the speed term down. The best scores come from clean, fast flicks.'
   - question: 'Why is there only one mode?'
-    answer: 'One mode means one benchmark. Aim trainers with flick, grid, and spider modes produce scores you cannot compare, and a rank in one mode says nothing about another. This test uses a single standardized format (30 targets, one at a time, fixed sizing and spawn distances) so your score means the same thing every run and your rank tracks one number.'
+    answer: "One mode means one benchmark. Multi-mode trainers produce scores you can't compare across modes. This test fixes the format (30 targets, one at a time, fixed sizing and spawn distances) so your score means the same thing every run and your rank tracks one number."
   - question: 'Does mouse sensitivity affect my aim score?'
-    answer: 'Yes, a lot. A sensitivity that is too high causes overshooting and misses; too low slows your flicks. In games, one study of 13 FPS players found the fastest aim anywhere from 20 to 80 cm of mousepad travel per full 360° turn, with lower and higher settings both slower. If you overshoot targets here, lower your sensitivity or your DPI and give yourself a few runs to adjust.'
+    answer: 'Yes, a lot. Too high causes overshooting; too low slows your flicks. In games, one study of 13 FPS players found the fastest aim anywhere from 20 to 80 cm of mousepad travel per 360° turn, and our aim guide has the details. If you overshoot targets here, lower your sensitivity or DPI and give yourself a few runs to adjust before judging the change.'
   - question: 'Can I use the aim trainer on mobile?'
-    answer: 'Yes. Tapping targets works the same way as clicking them. Keep in mind that tapping a touchscreen and aiming a mouse use different skills, so compare touch scores with touch scores and mouse scores with mouse scores. Your history is stored per browser, so a phone and a desktop keep separate records anyway.'
+    answer: 'Yes, tapping targets works the same as clicking. Tapping a touchscreen and aiming a mouse are different skills though, so compare touch scores with touch scores. Your history is stored per browser, so separate devices keep separate records anyway.'
   - question: 'Do the target style and color change the difficulty?'
-    answer: 'No. Style and color are cosmetic. Every style (bullseye, dot, ring, reticle) is drawn to the same outer diameter, and the clickable hitbox is identical for all of them. Pick whatever you find easiest to see; your scores stay comparable across all of the options.'
-  - question: 'Are aim trainer scores comparable between devices?'
-    answer: 'Within one device and browser, yes: the arena layout, target sizing, and spawn distances are fixed, so every run measures the same task. Between devices, treat comparisons as rough. Screen size, mouse DPI, and display refresh rate all shift results, which is true of every aim trainer. Your personal best and trend are tracked per browser, so your progress always compares like with like.'
-  - question: 'How is my data stored?'
-    answer: 'Your browser stores everything (best score, run history, trend, achieved ranks, and settings) locally using localStorage. None of it reaches a server, so your results stay private on your device.'
+    answer: 'No. Every style (bullseye, dot, ring, reticle) is drawn to the same outer diameter and shares an identical clickable hitbox. Color is paint. Pick whatever you see best; scores stay comparable across all the options.'
+  - question: 'Are scores comparable between devices?'
+    answer: 'On the same device and browser, yes. Between devices, treat comparisons as rough: screen size, mouse DPI, and refresh rate all shift results, on every aim trainer. Your best and trend are per browser, so your own progress always compares like with like.'
+  - question: 'How many runs should I do to test a change?'
+    answer: 'Five before the change and five after, with the same mouse and settings. One run can be lucky; five give you an average worth comparing. The aim guide covers the changes researchers have tested, from sensitivity to frame rate.'
 ---
 
 <section id="what-is" class="info-section">
@@ -107,7 +107,7 @@ faq:
     <div class="note">
       <strong>Note:</strong> The keyboard can start and step through a run as an accessibility
       path, but only a pointer measures aim. Compare mouse scores with mouse scores and touch with
-      touch.
+      touch. The <a href="/methodology#aim">methodology page</a> explains how target size and spacing keep every run comparable.
     </div>
 
   </div>
@@ -118,14 +118,13 @@ faq:
     <h2>What is a good aim score?</h2>
 
       A good score on this aim trainer is anything above 160. Most people land between 100 and 160
-      on their first runs, which works out to roughly 600 to 700 milliseconds per target at 85%
-      accuracy. Scores fall into five tiers:
+      on their first runs, which works out to roughly 530 to 850 milliseconds per target at 85% accuracy. Scores fall into five tiers:
 
     <div class="rank-table">
       <div class="rank-row elite">
         <span class="rank-name">Elite</span>
         <span class="rank-range">300+</span>
-        <span class="rank-desc">Exceptional. Sub-350ms flicks with near-perfect accuracy.</span>
+        <span class="rank-desc">Exceptional. Around 320ms per target with near-perfect accuracy.</span>
       </div>
       <div class="rank-row pro">
         <span class="rank-name">Pro</span>
@@ -150,7 +149,7 @@ faq:
     </div>
 
       For a feel of the math: 500ms per target at 92% accuracy scores 184 (Advanced), 400ms at 95%
-      scores 226 (Pro), and cracking 300 takes roughly 320ms per target at 97%. Speed without
+      scores 238 (Pro), and cracking 300 takes roughly 320ms per target at 97%. Speed without
       accuracy stalls out fast; a 10% miss rate costs more than it saves.
 
       This test isn't a scientific measurement, but the format never changes, which makes it a
@@ -159,12 +158,11 @@ faq:
   </div>
 </section>
 
-<section id="tracking" class="info-section">
+<section id="tracking" class="info-section alt-bg">
   <div class="container">
     <h2>Track your aim progress</h2>
 
-      ReflexLab tracks your best score, run history, trend graph, and rank badges. Your browser
-      stores all of it; we never see your results.
+      Every run is 30 targets and one score, so you can compare any run with any other.
 
     <div class="tips-grid grid-2x2 section-content">
       <div class="tip-card">
@@ -173,8 +171,7 @@ faq:
         </span>
         <h3>Best Score</h3>
 
-          ReflexLab saves your highest aim score and shows it beside every new result. Beat it and
-          the number updates on the spot.
+          Your highest score. The score multiplies speed by accuracy, so a new best can come from a faster run or a cleaner one.
 
       </div>
       <div class="tip-card">
@@ -183,8 +180,7 @@ faq:
         </span>
         <h3>Trend Graph</h3>
 
-          View a graph of your aim score across your last 20 runs. See at a glance whether your
-          practice is paying off.
+          Your last 20 runs. To test a change like a new DPI, do five runs before it and five after, then compare the two stretches of the line.
 
       </div>
       <div class="tip-card">
@@ -193,8 +189,7 @@ faq:
         </span>
         <h3>Run History</h3>
 
-          A log of recent runs shows your score, the rank you hit, and when each run happened, so
-          you can review your sessions.
+          Each run's score, rank, and time. Use the same mouse and settings at the start of each session and the log becomes a practice record.
 
       </div>
       <div class="tip-card">
@@ -203,15 +198,12 @@ faq:
         </span>
         <h3>Ranks Achieved</h3>
 
-          Track which tiers you've reached. Once you hit a rank it stays checked off until you
-          reset. Aim to unlock all five.
+          Five tiers, from under 100 to 300 and up. Clear one and it stays ticked until you reset.
 
       </div>
     </div>
     <div class="note">
-      <strong>Privacy note:</strong> Your results are stored locally in your browser using
-      localStorage. We don't collect, transmit, or store your results. Use the Reset button in the
-      toolbar to clear everything.
+      <strong>Privacy note:</strong> Aim scores save to this browser only, and we never see them. Reset in the toolbar wipes them.
     </div>
 
   </div>
@@ -294,8 +286,7 @@ faq:
       <div class="factor">
         <h3>Mouse sensitivity & DPI</h3>
 
-          The single biggest factor you control. High sensitivity produces fast, wild flicks;
-          low sensitivity produces slow, exact ones. Your best score sits at the setting where you
+          High sensitivity costs precision and adds corrective movements; low sensitivity slows every move. Your best score sits at the setting where you
           can stop on the target in one motion.
 
       </div>
@@ -348,10 +339,7 @@ faq:
       <details class="faq-item">
         <summary>What is a good aim trainer score?</summary>
 
-          Most people score between 100 and 160 on their first few runs, which lands in
-          Intermediate. Above 160 is above average, 220+ is fast and precise, and 300+ takes the
-          flick speed and accuracy of an experienced FPS player. Expect fast improvement in your
-          first week.
+          On this aim trainer, most people score between 100 and 160 on their first few runs, which lands in the Intermediate tier. A score above 160 is above average, 220+ is experienced FPS-player territory, and 300+ takes about 320 ms per target at 97% accuracy. In one study, 10 minutes of practice a day made players faster within three days.
 
       </details>
       <details class="faq-item">
@@ -407,11 +395,9 @@ faq:
 
       </details>
       <details class="faq-item">
-        <summary>How is my data stored?</summary>
+        <summary>How many runs should I do to test a change?</summary>
 
-          Your browser stores everything (best score, run history, trend, achieved ranks, and
-          settings) locally using localStorage. None of it reaches a server, so your results stay
-          private on your device.
+          Five before the change and five after, with the same mouse and settings. One run can be lucky; five give you an average worth comparing. <a href="/guides/how-to-improve-aim-on-pc">The aim guide</a> covers the changes researchers have tested, from sensitivity to frame rate.
 
       </details>
     </div>
