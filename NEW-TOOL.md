@@ -107,7 +107,10 @@ See `SPACEBAR-CLICKER-DESIGN.md` §16 for the full set of decisions, and
 Add one object to the `tools` array: `href`, `name`, `navLabel`, `icon`
 (Phosphor, `ph:*`, inlined at build time), `blurb`. This alone puts the tool
 in the sidebar, the footer, every other tool's "More tools" section, and the
-sitemap. The list is deliberately flat — no categories.
+sitemap. The list is deliberately flat — no categories. The footer groups
+tools by type, and that grouping lives in `TOOL_GROUPS` in
+`src/components/SiteFooter.astro`: add the new href to the right group. A
+tool left out still gets a footer link, at the end of the last tool group.
 
 ## Step 2 — Engine definition (`src/data/tool-defs.ts`)
 
@@ -247,6 +250,8 @@ mode, and announces state changes through a `visually-hidden`
       anything special about how it measures, and where its rank table or
       milestones come from. Link the methodology page from the tool's
       "How it works" section.
+- [ ] Footer: the tool sits in the right group in `TOOL_GROUPS`
+      (`SiteFooter.astro`), not at the end of the last one by default.
 
 ## Don'ts
 

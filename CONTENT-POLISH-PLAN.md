@@ -185,7 +185,9 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
 7. **Guides hub and links.** `/guides` grouped by category with short intros.
    Every tool page links the research behind it (Right-click, Spacebar Speed,
    Memory and the Clicker link no guide today; Audio and F1 only the sleep
-   guide; the home page misses the age guide).
+   guide; the home page misses the age guide). Add a Guides column to the
+   footer (`SiteFooter.astro`) using the hub's categories, ending with "All
+   guides"; the Site column then drops its Guides link.
 
 ## 5. After each deploy, and reapplying
 
@@ -229,3 +231,9 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
 - 2026-12-13: Release 1 finished: home average copy, FAQ JSON-LD sync,
   `/methodology` page and its links, About "Honest Measurement", rank-origin
   lines on home and `/cps`, process-doc checklists; uncommitted on `dev`.
+- 2026-12-13: Methodology added to the sidebar under About. Footer
+  regrouped into columns (Reaction, Click Speed, Aim & Memory, Site) with a
+  brand block and a copyright line; same links and anchor text, group labels
+  are not headings (maintainer picked the layout; Spacebar Clicker under
+  Click Speed). Guides column deferred to Release 2 item 7, to match the hub
+  categories.

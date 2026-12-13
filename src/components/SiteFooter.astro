@@ -1,70 +1,178 @@
 ---
-import { tools } from '../data/tools';
+import BrandMark from './BrandMark.astro';
+import { tools, getTool, type Tool } from '../data/tools';
 
 // Footer links are registry-driven like the sidebar, plus the content pages.
-// Keeps the legacy footer's internal links (tools, guides, about, privacy)
-// intact for crawlers after the cutover.
+// Every tool keeps its footer link and its anchor text (the full name, with
+// "Time Test" shortened) so crawlers see the same links as before the
+// footer was grouped (2026-12-13).
+//
+// The registry deliberately has no category field, so the grouping lives
+// here. A tool missing from TOOL_GROUPS still gets a link: it joins the last
+// tool group. Give each new tool its group when it ships (NEW-TOOL.md).
+// Group labels are styled text, not headings, so no page gains an H2.
 
-const links = [
-  ...tools.map((t) => ({ href: t.href, label: t.name.replace(' Time Test', ' Test') })),
-  { href: '/guides', label: 'Guides' },
-  { href: '/about', label: 'About' },
-  { href: '/methodology', label: 'Methodology' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/privacy', label: 'Privacy' },
+const TOOL_GROUPS: { label: string; hrefs: string[] }[] = [
+  {
+    label: 'Reaction',
+    hrefs: ['/', '/audio-reaction-time-test', '/f1-reaction-time-test'],
+  },
+  {
+    label: 'Click Speed',
+    hrefs: [
+      '/cps',
+      '/kohi-click-test',
+      '/right-click-cps-test',
+      '/spacebar-speed-test',
+      '/spacebar-clicker',
+    ],
+  },
+  {
+    label: 'Aim & Memory',
+    hrefs: ['/aim-trainer', '/memory-test'],
+  },
+];
+
+const toolLink = (t: Tool) => ({ href: t.href, label: t.name.replace(' Time Test', ' Test') });
+
+const grouped = new Set(TOOL_GROUPS.flatMap((g) => g.hrefs));
+const unassigned = tools.filter((t) => !grouped.has(t.href));
+
+const groups = [
+  ...TOOL_GROUPS.map((g, i) => {
+    const listed = g.hrefs.map((href) => getTool(href)).filter((t): t is Tool => Boolean(t));
+    const extra = i === TOOL_GROUPS.length - 1 ? unassigned : [];
+    return { label: g.label, links: [...listed, ...extra].map(toolLink) };
+  }),
+  {
+    label: 'Site',
+    links: [
+      { href: '/guides', label: 'Guides' },
+      { href: '/methodology', label: 'Methodology' },
+      { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/privacy', label: 'Privacy' },
+    ],
+  },
 ];
 
 const EMAIL = 'hello@reflexlab.co';
 ---
 
 <footer class="site-footer">
-  <p class="copyright">&copy; 2026 ReflexLab. All rights reserved.</p>
-  <nav class="footer-links" aria-label="Footer">
-    {links.map((link) => <a href={link.href}>{link.label}</a>)}
-  </nav>
-  <p class="footer-note">
-    Free reaction time and click speed tests. Your results stay in your browser.
-  </p>
-  <p class="footer-note">
-    Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-  </p>
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <BrandMark size={20} />
+          <span>ReflexLab</span>
+        </a>
+        <p class="footer-note">
+          Free reaction time and click speed tests. Your results stay in your browser.
+        </p>
+        <p class="footer-note">
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        {
+          groups.map((group, i) => (
+            <div class="footer-group">
+              <p class="footer-heading" id={`footer-group-${i}`}>
+                {group.label}
+              </p>
+              <ul class="footer-list" aria-labelledby={`footer-group-${i}`}>
+                {group.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <p class="copyright">&copy; 2026 ReflexLab. All rights reserved.</p>
+  </div>
 </footer>
 
 <style>
   .site-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-md);
-    padding: var(--space-xl) var(--space-lg);
+    /* The footer sits in the main column, so its width depends on whether
+       the sidebar is showing. A container query follows the space it really
+       has. */
+    container-type: inline-size;
+    padding: var(--space-2xl) var(--space-lg) var(--space-xl);
     border-block-start: 1px solid var(--line-subtle);
     background-color: var(--panel-01);
-    text-align: center;
   }
 
-  .copyright,
-  .footer-links a {
-    font-size: var(--text-label-size);
-    color: var(--ink-muted);
+  /* Same side padding as the page content on mobile. */
+  @media (max-width: 900px) {
+    .site-footer {
+      padding-inline: var(--space-md);
+    }
   }
 
-  .footer-links {
+  /* Same 960px measure as the page content above it. */
+  .footer-wrap {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  /* Narrow: brand on top, link groups in a 2x2 grid below. */
+  .footer-top {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-lg);
+  }
+
+  /* Medium: brand on top, the four groups in one row. */
+  @container (min-width: 640px) {
+    .footer-nav {
+      grid-template-columns: repeat(4, max-content);
+      justify-content: space-between;
+    }
+  }
+
+  /* Wide: brand and groups share a row. */
+  @container (min-width: 880px) {
+    .footer-top {
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+  }
+
+  .footer-brand {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-lg);
+    flex-direction: column;
+    gap: var(--space-sm);
   }
 
-  .footer-links a {
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--space-sm);
+    margin-block-end: var(--space-xs);
+    font-size: var(--text-title-size);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
   }
 
-  .footer-links a:hover {
-    color: var(--ink-secondary);
-  }
-
   .footer-note {
-    font-size: 0.75rem;
+    max-width: 32ch;
+    font-size: 0.8125rem;
+    line-height: 1.55;
     color: var(--ink-muted);
   }
 
@@ -75,5 +183,44 @@ const EMAIL = 'hello@reflexlab.co';
 
   .footer-note a:hover {
     color: var(--ink-primary);
+  }
+
+  /* Matches the sidebar's section labels. */
+  .footer-heading {
+    margin-block-end: var(--space-sm);
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .footer-list a {
+    display: inline-block;
+    padding-block: 0.125rem;
+    color: var(--ink-secondary);
+    font-size: var(--text-label-size);
+    text-decoration: none;
+  }
+
+  .footer-list a:hover {
+    color: var(--ink-primary);
+  }
+
+  .copyright {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-lg);
+    border-block-start: 1px solid var(--line-subtle);
+    color: var(--ink-muted);
+    font-size: 0.75rem;
   }
 </style>

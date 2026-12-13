@@ -8,7 +8,8 @@
  *
  * Deliberately has NO category field. Tools are standalone and the list stays
  * flat; grouping is a presentational concern that can be added later without
- * touching stored data or URLs.
+ * touching stored data or URLs. The footer does this, in `TOOL_GROUPS` in
+ * SiteFooter.astro.
  *
  * Metric definitions and rank tables join this type in phase 2, when the tool
  * engine lands.
@@ -129,6 +130,7 @@ export const tools: Tool[] = [
 export const secondaryLinks: NavLink[] = [
   { href: '/guides', label: 'Guides', icon: 'ph:book-open' },
   { href: '/about', label: 'About', icon: 'ph:info' },
+  { href: '/methodology', label: 'Methodology', icon: 'ph:ruler' },
 ];
 
 /** Resolve the registry entry for a route, if it is a tool. */
