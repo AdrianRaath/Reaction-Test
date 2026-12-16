@@ -111,7 +111,9 @@ categories. The footer groups tools by type, and that grouping lives in
 `TOOL_GROUPS` in `src/components/SiteFooter.astro`: add the new href to the
 right group. A tool left out still gets a footer link, at the end of the last
 tool group. The "More tools" cards are curated by hand in
-`src/data/related-tools.ts` (see the checklist).
+`src/data/related-tools.ts` (see the checklist). The /guides hub lists the
+tests each guide category backs: add the new href to its category's `tools`
+in `src/data/guide-categories.ts` once a guide in that category covers it.
 
 ## Step 2 — Engine definition (`src/data/tool-defs.ts`)
 
@@ -259,6 +261,8 @@ mode, and announces state changes through a `visually-hidden`
       for each. `npm test` fails until every tool has three valid cards.
 - [ ] Footer: the tool sits in the right group in `TOOL_GROUPS`
       (`SiteFooter.astro`), not at the end of the last one by default.
+- [ ] Guides hub: if a guide category covers the tool, its href is in that
+      category's `tools` (`src/data/guide-categories.ts`).
 
 ## Don'ts
 

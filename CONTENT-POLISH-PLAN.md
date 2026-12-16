@@ -186,25 +186,142 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
       2026-12-16). Agrees with the aim guide's frame-rate section (same two
       NVIDIA studies, same figures). Built 2026-12-16 at
       `/guides/does-refresh-rate-affect-reaction-time`, with its approved
-      tool-page and methodology changes; committed on `dev` (4f5cb05), not
-      yet on `main`.
+      tool-page and methodology changes; merged (837a17d).
    4. Visual memory capacity → Memory test. Keyword "visual memory capacity"
       (maintainer picked it 2026-12-16, after the research; "visual memory by
       age" and "can you increase it" ride in the H2s). Built 2026-12-16 at
-      `/guides/visual-memory-capacity`; uncommitted on `dev`. Its Memory-page
-      changes were approved by the maintainer the same day and made.
+      `/guides/visual-memory-capacity`, with its approved Memory-page changes
+      and label softening; merged (837a17d).
 
    The guide takes the informational query; the tool page keeps its "test"
    query and its existing section on the topic, which links to the guide.
    Working keywords are confirmed with the maintainer before each guide.
 
-7. **Guides hub and links.** `/guides` grouped by category with short intros.
-   Every tool page links the research behind it. As of 2026-12-13 (checked
-   in the built pages): the Clicker links no guide; Audio, F1 and Memory link
-   only the sleep guide; Right-click and Spacebar Speed link the CPS guide;
-   the home page links all four reaction guides. Add a Guides column to the
-   footer (`SiteFooter.astro`) using the hub's categories, ending with "All
-   guides"; the Site column then drops its Guides link.
+7. **Guides hub.** `/guides` grouped by the four categories in
+   `src/data/guide-categories.ts`. Built 2026-12-16, uncommitted on `dev`
+   (see §7 for what the build settled). The footer keeps its single Guides
+   link (maintainer, 2026-12-16); the Guides column planned here earlier is
+   dropped.
+
+   Before the build the hub was one flat list of ten cards sorted by
+   `order`, each with its category as an eyebrow. Six of the ten are
+   Reaction Time guides, so the click, aim and memory guides sat at the
+   bottom of the page.
+   - **Sections.** One per category, in the order Reaction Time (6 guides),
+     Click Speed (2), Aim (1), Memory & Cognition (1). Each has an H2 with
+     the category's emoji and name, a one- or two-sentence intro, a "Tests"
+     line linking the tests that category backs, then its cards. The Tests
+     lines give the hub its first links to the tests: Reaction Time, Audio
+     Reaction and F1 Reaction; CPS, Kohi, Right Click and Spacebar Speed;
+     Aim Trainer; Visual Memory.
+   - **Jump links.** A row of four under the page header, each with its
+     guide count. Plain anchors, no JS.
+   - **Cards.** Today's card without the category eyebrow, since the section
+     names it. Card titles drop from H2 to H3 because the category takes the
+     H2. That is the one heading change, on a free-to-edit page (§2). Two
+     columns on wide screens if the screenshots hold up, one column below.
+   - **Order inside a category.** By `order`, as now. Reaction Time leads
+     with the age guide (the benchmark piece and the most visited guide),
+     then improve, sleep, caffeine, auditory vs visual, refresh rate. Only
+     `order` values in frontmatter change.
+   - **Data.** Each category in `guide-categories.ts` gains `intro` and
+     `tools` (test hrefs; names come from the tool registry), so a new guide
+     or test updates the hub from one place.
+   - **Kept.** URL, title ("Guides | ReflexLab"), H1, subtitle, card
+     snippets, disclaimer, sitemap entry.
+   - **Meta description, needs the maintainer's call** (a §1 guardrail
+     exception). It names only two of the four topics. Current: "Research-backed
+     guides to reaction time and click speed: average scores, what affects
+     them, and how to improve. Every number cited to a study." Proposed, 155
+     characters: "Research-backed guides to reaction time, click speed, aim
+     and memory: average scores, what affects them, and how to improve.
+     Every number cited to a study."
+   - **Draft intros** (maintainer reads them before the build; stop-slop
+     pass at build time; no figures, so nothing to keep aligned):
+     - Reaction Time: "Typical reaction times by age, and the effect of
+       sleep, caffeine, sound and your screen on your score."
+     - Click Speed: "Tapping rates from lab studies as a yardstick for your
+       CPS, and the ceilings a mouse puts on fast clicking."
+     - Aim: "Practice, sensitivity and frame rate, with the results
+       researchers measured in FPS players."
+     - Memory & Cognition: "The four-item limit of visual memory, the
+       patterns that get you past it, and scores by age."
+   - **Also.** About's Guides blurb says the guides cover "reaction time,
+     click speed, and aim"; add memory. `NEW-GUIDE.md` (Step 1 and the
+     "Deferred" list) and the comment in `guide-categories.ts` still call the
+     grouping future work. `NEW-TOOL.md` gains a step: add the test to its
+     category's `tools`.
+   - **Left out.** A "Related guides" strip on every guide page: ten guides
+     are few enough for hand-written links (item 8), and the strip would be
+     one more repeated block. Revisit past fifteen guides.
+   - **Checks.** `astro check`, build, sitemap unchanged at 25 URLs; built
+     `/guides` has one H1, four H2s and ten H3s, and every jump link and
+     Tests link resolves; screenshots at 1440, 768, 375 and 320 px with no
+     sideways scroll.
+
+8. **Research links.** Every test page links each guide written for it,
+   every guide links the tests it backs, and related guides link each other.
+   Built 2026-12-16, uncommitted on `dev`: nine links and eight new
+   sentences, approved by the maintainer as a list (§7 has it). Meant as
+   its own commit, apart from the hub, so a ranking change traces to one of
+   them.
+
+   Audit of the source, 2026-12-16 (links counted per page, anchors
+   included):
+   - Complete, no edits: the home page (all six reaction guides), `/cps`
+     (both click guides), Memory (its guide four times).
+   - No guide links another guide to the age guide, the auditory guide or
+     the memory guide. The CPS guide and the auditory guide link out to no
+     guide at all.
+   - F1 links only the sleep guide. Kohi, Right-click and Spacebar Speed link
+     the CPS guide and skip the mouse guide. Aim links only its own guide.
+   - The mouse guide backs the Right-click test and never links it.
+
+   **Rules for the pass**
+   - Put the link on words the page already has, where the guide sources
+     that sentence. No new H2s, no FAQ question changes. FAQ answers keep
+     the same words in the frontmatter and on the page; only the page copy
+     carries the link.
+   - Home and `/cps` stay untouched (light touch, already complete).
+   - Anchor text names the target's topic and differs from page to page.
+   - Before any edit, the maintainer gets the full list: page, sentence,
+     anchor text, target. A link that needs a new sentence comes with
+     current and new text (alignment rule, §1).
+   - A link on existing words leaves a guide's `dateModified` alone. A new
+     sentence moves it. A change to `/methodology` moves its `LAST_UPDATED`.
+
+   **Candidates** (each checked against its sentence at build time; one
+   that needs forcing gets dropped)
+
+   | From             | To                 | Hook                                                                                   |
+   | ---------------- | ------------------ | -------------------------------------------------------------------------------------- |
+   | F1 test          | Refresh rate guide | "Cut hardware lag" tip, which quotes the guide's 16 ms figure                          |
+   | F1 test          | Age guide          | "What is a good F1 reaction time?", beside the Woods et al. citation both pages use    |
+   | Kohi test        | Mouse guide        | Drag-clicking FAQ (switch type, debounce) on the page copy                             |
+   | Right-click test | Mouse guide        | Switch-weight sentence and the "lighter switch" FAQ answer                             |
+   | Spacebar Speed   | Mouse guide        | Polling-rate card (the same 62-a-second arithmetic); the anchor says the guide is mice |
+   | Aim trainer      | Refresh rate guide | Hardware card ("high-refresh monitor") or the device-comparison FAQ                    |
+   | Audio test       | Age guide          | "Your own score shifts with age"; optional, since the guide's data is visual           |
+   | Improve guide    | Age guide          | "Genetics and age set your floor"                                                      |
+   | Aim guide        | Refresh rate guide | Frame-rate section, which cites the same study of 101 players                          |
+   | Age guide        | Refresh rate guide | "your screen, mouse, and browser add their own delay"                                  |
+   | Refresh guide    | Improve guide      | Returns the improve guide's link; hook to find                                         |
+   | Auditory guide   | Age guide          | The visual lab median; hook to find                                                    |
+   | CPS guide        | Mouse guide        | No hardware sentence exists; needs one new sentence                                    |
+   | Mouse guide      | Right-click test   | No right-click sentence exists; needs one new sentence                                 |
+   | `/methodology`   | Auditory, Memory   | Audio-delay section; "Milestones Instead of Ranks: F1 and Memory"                      |
+
+   **Left as is**
+   - Spacebar Clicker: a game, and no guide sources a claim on its page. It
+     links the Spacebar Speed test, which links the research.
+   - The sleep guide, which Audio, F1 and Memory link, links back only to
+     the home page. It has no sound or memory content to hang a link on.
+
+   **Checks.** A script over `dist` lists every internal link and confirms
+   each page and `#anchor` exists; the audit above is re-run and logged in
+   §7; edited FAQ answers still match their JSON-LD; `astro check` and build
+   clean. `NEW-GUIDE.md`'s checklist gains a line: the new guide links its
+   tests, each of those tests links it, and one older guide links it.
 
 ## 5. After each deploy, and reapplying
 
@@ -253,6 +370,9 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   your CPS?", in place of the F1 guide (backlog). Keyword left to the
   recommendation, as search volume is low and the guide's job is supporting
   the CPS tool pages (maintainer).
+- 2026-12-16: the footer keeps its single Guides link; the Guides footer
+  column is dropped from item 7. Research links and internal linking become
+  their own item (8) (maintainer).
 
 ## 7. Changelog
 
@@ -342,3 +462,49 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   test: the result messages at level 15 and level 10 and the Level 10
   milestone label ("Good recall", was "Around average") in
   `src/data/tool-defs.ts`. Unit tests pass (280).
+- 2026-12-16: Guides 3 and 4 merged (`main` = `dev` at 837a17d). Item 7
+  rewritten as a build plan for the hub grouping, and item 8 added for
+  research links, with a link audit of the source. Nothing built yet.
+- 2026-12-16: Guides hub built (item 7), uncommitted on `dev`. The
+  maintainer approved the new `/guides` meta description (155 characters)
+  and the four category intros as drafted. `guides.astro` now renders one
+  section per category from `guide-categories.ts`, which gained `intro` and
+  `tools` and lists Aim before Memory & Cognition. Layout settled in the
+  screenshots: on wide screens the category (heading, intro, test links)
+  sits in a rail beside its cards and stays in view while the group scrolls;
+  the cards stay one column, since Aim and Memory hold one guide each and a
+  two-column grid would leave half-empty rows. Below 760 px of content
+  width the rail stacks above the cards. Four jump links with guide counts
+  under the header. Card titles are H3s under four category H2s; the
+  category eyebrow left the cards. `order` renumbered on four guides so the
+  age guide leads Reaction Time (age 1, improve 2, sleep 3, caffeine 4);
+  no `dateModified` moved. About's Guides blurb now names memory. Process
+  docs updated (`NEW-GUIDE.md` Step 1, deferred list and checklist;
+  `NEW-TOOL.md` Step 1 and checklist). Checks: `astro check` 0 errors, 280
+  unit tests pass, build clean, sitemap 25 URLs, one H1, four H2s and ten
+  H3s on the built page, every jump and test link resolves, no sideways
+  scroll at 1440, 1024, 768, 375 and 320 px.
+- 2026-12-16: Research links built (item 8), uncommitted on `dev`. The
+  maintainer approved the list the same day. Links on existing words: F1
+  "Cut hardware lag" tip to the refresh guide; Kohi drag-clicking answer
+  ("debounce time") and "judge a new mouse" to the mouse guide; Right-click
+  "switch weight" and the "lighter switch" answer to the mouse guide; Aim
+  Hardware card to the refresh guide; improve guide ("Genetics and age set
+  your floor") to the age guide; aim guide's frame-rate section to the
+  refresh guide; age guide ("your screen") to the refresh guide. New
+  sentences: F1 (the age guide splits the Woods study by decade); CPS guide
+  (debounce and polling, linking the mouse guide); mouse guide (compare both
+  buttons, linking the Right-click test); refresh guide (linking the improve
+  guide); auditory guide (the 21 ms age spread, linking the age guide); age
+  guide (sound is 20 to 50 ms sooner, linking the auditory guide, set as its
+  own short paragraph after the two cautions); `/methodology` (memory guide
+  in the milestones section, auditory guide in the audio section).
+  `dateModified` moved to 2026-12-16 on the CPS, mouse, auditory and age
+  guides. No FAQ question, heading or frontmatter answer changed. Dropped
+  from the candidates: Spacebar Speed to the mouse guide (the guide is about
+  mice) and Audio to the age guide (its age data is visual). Result in the
+  built site: 669 internal links and anchors resolve; every edited page's
+  FAQ answers match their JSON-LD; every guide but the memory guide now has
+  a link from another guide (it has the Memory page, `/methodology` and the
+  hub); F1 links three guides, Kohi and Right-click two, Aim two.
+  `NEW-GUIDE.md`'s checklist gained the links-both-ways line.

@@ -1,17 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { guideCategories } from '../data/guide-categories';
+import { guideCategories, guideCategoryIds } from '../data/guide-categories';
+import { getTool, type Tool } from '../data/tools';
 
 // The one deliberate URL change in the migration (§7): the live site served
 // /guides/ (trailing slash); this page lives at /guides and vercel.json 301s
 // the old form here. Canonical and og:url follow the new address.
 
+// Grouped by category (2026-12-16). The categories, their order, their intros
+// and the tests each one backs all come from guide-categories.ts; inside a
+// category the guides follow `order` from their frontmatter. A category with
+// no guides renders nothing.
+
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+
+const groups = guideCategoryIds
+  .map((id) => {
+    const category = guideCategories[id];
+    return {
+      id,
+      category,
+      guides: guides.filter((guide) => guide.data.category === id),
+      tests: category.tools.map((href) => getTool(href)).filter((t): t is Tool => Boolean(t)),
+    };
+  })
+  .filter((group) => group.guides.length > 0);
 
 const TITLE = 'Guides | ReflexLab';
 const DESCRIPTION =
-  'Research-backed guides to reaction time and click speed: average scores, what affects them, and how to improve. Every number cited to a study.';
+  'Research-backed guides to reaction time, click speed, aim and memory: average scores, what affects them, and how to improve. Every number cited to a study.';
 ---
 
 <BaseLayout title={TITLE} description={DESCRIPTION} path="/guides" topbarLabel="Guides">
@@ -20,36 +39,78 @@ const DESCRIPTION =
     <p class="guides-subtitle">
       The research behind your scores: what counts as normal, and what moves the number.
     </p>
+
+    <nav class="guides-jump" aria-label="Guide categories">
+      <ul>
+        {
+          groups.map(({ id, category, guides }) => (
+            <li>
+              <a href={`#${id}`}>
+                <span class="guides-jump-emoji" aria-hidden="true">
+                  {category.emoji}
+                </span>
+                {category.name}
+                <span class="guides-jump-count">
+                  {guides.length}
+                  <span class="visually-hidden">{guides.length === 1 ? ' guide' : ' guides'}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </header>
 
-  <div class="guides-list">
+  <div class="guide-groups">
     {
-      guides.map((guide) => (
-        <a href={`/guides/${guide.id}`} class="guide-card">
-          <p class="guide-card-eyebrow">
-            <span aria-hidden="true">{guideCategories[guide.data.category].emoji}</span>
-            {guideCategories[guide.data.category].name}
-          </p>
-          <h2 class="guide-card-title">{guide.data.title}</h2>
-          <p class="guide-card-snippet">{guide.data.snippet}</p>
-          <span class="guide-card-link">
-            Read guide
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M6 12L10 8L6 4"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </span>
-        </a>
+      groups.map(({ id, category, guides, tests }) => (
+        <section class="guide-group" id={id} aria-labelledby={`${id}-heading`}>
+          <div class="guide-group-head">
+            <h2 id={`${id}-heading`} class="guide-group-title">
+              <span aria-hidden="true">{category.emoji}</span>
+              {category.name}
+            </h2>
+            <p class="guide-group-intro">{category.intro}</p>
+            <p class="guide-group-label">{tests.length === 1 ? 'Test' : 'Tests'}</p>
+            <ul class="guide-group-tests">
+              {tests.map((tool) => (
+                <li>
+                  <a href={tool.href}>
+                    <Icon name={tool.icon} width={16} height={16} aria-hidden="true" />
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="guide-group-cards">
+            {guides.map((guide) => (
+              <a href={`/guides/${guide.id}`} class="guide-card">
+                <h3 class="guide-card-title">{guide.data.title}</h3>
+                <p class="guide-card-snippet">{guide.data.snippet}</p>
+                <span class="guide-card-link">
+                  Read guide
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6 12L10 8L6 4"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
       ))
     }
   </div>
@@ -85,13 +146,131 @@ const DESCRIPTION =
     color: var(--ink-secondary);
   }
 
-  .guides-list {
+  /* Jump links and test links share the nav-button vocabulary: Panel 03,
+     hairline, Radius md. Neutral ink only; green stays with "Read guide". */
+  .guides-jump {
+    margin-block-start: var(--space-xl);
+  }
+
+  .guides-jump ul,
+  .guide-group-tests {
     display: flex;
-    max-width: 700px;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guides-jump ul {
+    justify-content: center;
+  }
+
+  .guides-jump a,
+  .guide-group-tests a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 40px;
+    padding: var(--space-sm) 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background-color: var(--panel-03);
+    font-size: var(--text-label-size);
+    font-weight: var(--text-label-weight);
+    line-height: 1.2;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease),
+      border-color var(--duration-fast) var(--ease),
+      color var(--duration-fast) var(--ease);
+  }
+
+  .guides-jump a:hover,
+  .guide-group-tests a:hover {
+    border-color: var(--ink-muted);
+    background-color: var(--panel-hover);
+    color: var(--ink-primary);
+  }
+
+  .guides-jump-emoji {
+    font-size: 1rem;
+  }
+
+  .guides-jump-count {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+  }
+
+  /* The container sets the breakpoint, since the shell's sidebar takes a
+     share of the viewport. */
+  .guide-groups {
+    max-width: 960px;
     margin-inline: auto;
+    padding-block-end: var(--space-2xl);
+    container-type: inline-size;
+  }
+
+  .guide-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl);
+    border-block-start: 1px solid var(--line-subtle);
+    scroll-margin-block-start: var(--topbar-height);
+  }
+
+  /* Wide: the category sits in a rail beside its cards and stays in view
+     while a long group scrolls past. */
+  @container (min-width: 760px) {
+    .guide-group {
+      grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+      column-gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .guide-group-head {
+      position: sticky;
+      inset-block-start: calc(var(--topbar-height) + var(--space-lg));
+    }
+  }
+
+  .guide-group-title {
+    margin-block-end: var(--space-sm);
+    font-size: var(--text-headline-size);
+    font-weight: var(--text-headline-weight);
+    line-height: var(--text-headline-lh);
+  }
+
+  .guide-group-title span {
+    margin-inline-end: var(--space-sm);
+  }
+
+  .guide-group-intro {
+    max-width: 60ch;
+    color: var(--ink-secondary);
+  }
+
+  /* Mirrors the sidebar's group headings: a label, not a heading. */
+  .guide-group-label {
+    margin-block: var(--space-lg) var(--space-sm);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .guide-group-tests svg {
+    flex-shrink: 0;
+  }
+
+  .guide-group-cards {
+    display: flex;
     flex-direction: column;
     gap: var(--space-md);
-    padding-block-end: var(--space-3xl);
   }
 
   .guide-card {
@@ -109,22 +288,6 @@ const DESCRIPTION =
     background-color: var(--panel-hover);
     border-color: var(--ink-muted);
     transform: translateY(-2px);
-  }
-
-  /* Mirrors .article-eyebrow on the guide page — same tag, smaller stage. */
-  .guide-card-eyebrow {
-    margin-block-end: var(--space-sm);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-secondary);
-  }
-
-  .guide-card-eyebrow span {
-    margin-inline-end: var(--space-xs);
-    font-size: 0.875rem;
-    letter-spacing: normal;
   }
 
   .guide-card-title {
@@ -183,6 +346,10 @@ const DESCRIPTION =
   @media (max-width: 768px) {
     .guides-title {
       font-size: 2rem;
+    }
+
+    .guide-card {
+      padding: var(--space-lg);
     }
   }
 </style>

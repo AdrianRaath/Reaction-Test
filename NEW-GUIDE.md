@@ -115,10 +115,17 @@ href="#source-N">N</a></sup>` in prose, numbered by first appearance,
 
 Every guide declares one `category` in frontmatter, validated against the
 registry. The registry owns each category's display name and emoji (rendered
-as the header eyebrow; later, the /guides hub grouping) and its `measure`
-noun, which completes the page disclaimer ("Measured click speeds vary with
-your device…"). Existing ids: `reaction-time` ⚡, `click-speed` 🖱️,
-`memory-cognition` 🧠.
+as the header eyebrow and as the category's section heading on the /guides
+hub), its `measure` noun, which completes the page disclaimer ("Measured
+click speeds vary with your device…"), and the hub section's `intro` and
+`tools` (the tests the category's guides back). Existing ids: `reaction-time`
+⚡, `click-speed` 🖱️, `aim` 🎯, `memory-cognition` 🧠.
+
+The hub groups guides by category and sorts each group by `order`, so a new
+guide appears in its section with no hub edit. Pick an `order` that puts it
+where it belongs in its own category; the benchmark piece leads. If the guide
+widens what its category covers, update that category's `intro` (no figures
+in it), with the maintainer's approval.
 
 A new category is **one registry entry** — never an ad-hoc string in
 frontmatter. This is content-side taxonomy only; the tool registry and
@@ -239,7 +246,7 @@ From `[slug].astro` + the registry, with zero per-guide work:
   Takeaways" boxes, colored H2s, gradient headers, decorative glows.
 - **Deferred, not rejected** (ask before building): training-protocol
   centerpieces, per-guide OG images, localStorage-personalized guide content,
-  a mobile TOC, /guides hub category grouping.
+  a mobile TOC.
 
 ## Verification checklist
 
@@ -259,6 +266,13 @@ From `[slug].astro` + the registry, with zero per-guide work:
       Approved changes ship in the same release as the guide; bump the
       methodology page's `LAST_UPDATED` if it changes. Never move a rank
       threshold to match; change the copy.
+- [ ] Links both ways: the guide links each test it backs, each of those
+      tests links the guide, and one older guide links it. Put links on
+      words the page already has where you can; a new sentence on a tool
+      page or `/methodology` goes to the maintainer first, like any
+      alignment change.
+- [ ] Hub: the guide's card sits in the right section of `/guides`, in the
+      right place by `order`, and the section's jump-link count went up.
 - [ ] Desktop eyeball at ~1440px: figures, TOC alignment, header.
 - [ ] **True mobile eyeball** at 375px and 320px. Headless Edge on this
       machine enforces a ~500px window floor — render the page inside a
