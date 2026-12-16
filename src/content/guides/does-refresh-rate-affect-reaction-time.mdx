@@ -1,0 +1,201 @@
+---
+title: Does Refresh Rate Affect Reaction Time?
+pageTitle: 'Does Refresh Rate Affect Reaction Time? | ReflexLab'
+description: 'Does refresh rate affect reaction time? Your reflexes stay the same, and a faster screen shows the signal sooner. One lab measured 16 ms less delay at 120 Hz.'
+subtitle: A faster screen shows you the signal sooner, about 16 ms sooner at 120 Hz than at 60 Hz in one lab test
+snippet: A faster screen shows you the signal sooner and leaves your reflexes where they were. One lab measured about 16 ms less delay at 120 Hz than at 60 Hz, and a study of 18 people found no significant change in click times at 240 Hz.
+order: 9
+category: reaction-time
+datePublished: '2026-12-16'
+dateModified: '2026-12-16'
+tocLabels:
+  how-refresh-rate-adds-to-your-reaction-time: How refresh rate adds delay
+  what-a-lab-measured-at-60-and-120-hz: 60 Hz against 120 Hz
+  does-a-higher-refresh-rate-make-you-react-faster: Does it make you faster?
+  refresh-rate-input-lag-and-response-time: Input lag and response time
+faq:
+  - question: Does a 144 Hz monitor improve reaction time?
+    answer: It lowers the time a test measures and leaves your reflexes where they were. A frame lasts 6.9 ms at 144 Hz and 16.7 ms at 60 Hz, so the signal reaches your eyes sooner. One lab measured 15.5 ms less delay at 120 Hz than at 60 Hz, and in a study of 101 players a switch from 60 to 144 Hz raised shooting accuracy by about two percentage points.
+  - question: Is 60 Hz good enough for a reaction time test?
+    answer: Yes. A 60 Hz screen adds a similar delay to each round, so your scores stay comparable with each other and your trend follows your reflexes. In the one lab measurement we found, a 60 Hz setup responded about 16 ms later than the same setup at 120 Hz. Compare your times with your own history on the same screen.
+  - question: What is the difference between refresh rate and input lag?
+    answer: Refresh rate counts the frames your screen draws each second. Input lag is the time your screen takes to start showing a frame after your computer sends it. A higher refresh rate lowers the least input lag a screen can have, and picture processing can add 10 to 20 ms at any rate.
+---
+
+import RefreshDelay from '../../components/guides/RefreshDelay.astro';
+
+<div class="article-intro article-intro-callout">
+  Refresh rate changes the reaction time a test measures and leaves your reflexes where they were. A
+  reaction test starts its clock before your screen has drawn the signal, and a faster screen draws
+  it sooner. In one lab measurement, a setup running at 120 Hz responded 15.5 ms sooner than the
+  same setup at 60 Hz. In the one controlled study we could read in full, the click times of 18
+  people showed no significant difference between 60 and 240 Hz, and they rated their own
+  performance higher when the researchers told them the screen ran at 240.
+</div>
+
+## How refresh rate adds to your reaction time
+
+Your screen redraws its picture at a fixed rate. At 60 Hz it draws a new frame every 16.7 ms, and at 240 Hz every 4.2 ms.
+
+The ReflexLab <a href="/">reaction time test</a> starts its clock in the same step that turns the box green, as the <a href="/methodology#clock">methodology page</a> explains. Your screen shows the green on a later refresh. The change lands at a random point in the refresh cycle, so by our arithmetic it waits half a frame on average and a full frame at worst.
+
+Then the screen draws the frame from top to bottom. Reviewers at RTINGS measure with a light sensor at the middle of the screen, and they count half a frame as the least delay a monitor can show there.<sup class="cite"><a href="#source-1">1</a></sup>
+
+<div class="article-table-wrapper">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Refresh rate</th>
+        <th scope="col">One frame lasts</th>
+        <th scope="col">Half a frame</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>60 Hz</td>
+        <td>16.7 ms</td>
+        <td>8.3 ms</td>
+      </tr>
+      <tr>
+        <td>120 Hz</td>
+        <td>8.3 ms</td>
+        <td>4.2 ms</td>
+      </tr>
+      <tr>
+        <td>144 Hz</td>
+        <td>6.9 ms</td>
+        <td>3.5 ms</td>
+      </tr>
+      <tr>
+        <td>240 Hz</td>
+        <td>4.2 ms</td>
+        <td>2.1 ms</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Your computer adds delay before the frame reaches the screen. A team that timed the chain lists four places the delay can come from: the software that draws the window, the operating system's graphics layer, the graphics card and the screen.<sup class="cite"><a href="#source-2">2</a></sup> At 60 Hz their rig measured more than two frames between an app's redraw and the light on the screen.
+
+## What a lab measured at 60 and 120 Hz
+
+Researchers at the University of Lille and Inria built a rig to time the chain from a button press to the screen's response. A vibration sensor on the finger caught the press on a mouse button, and a light sensor at the center of the screen caught the response.<sup class="cite"><a href="#source-2">2</a></sup> They ran two test apps on a MacBook Pro with a 1000 Hz gaming mouse and an external monitor, set to 60 Hz and to 120 Hz.
+
+At 60 Hz the first app took 36.6 ms from press to screen, and at 120 Hz it took 21.1 ms. The second app fell from 45.5 to 29.6 ms. Doubling the refresh rate saved 15.5 ms in one app and 15.9 ms in the other.
+
+<RefreshDelay />
+
+The screen side took most of that time. In the first app, 34.8 ms passed between the app's redraw and the light on the screen at 60 Hz, a little over two frames. At 120 Hz the same step took 19.2 ms, a little over two of the shorter frames. The mouse side came to about 2 ms with the gaming mouse, and a standard 125 Hz mouse in the same rig took about 12 ms to report a press. Our guide on <a href="/guides/does-your-mouse-affect-cps">whether your mouse affects your CPS</a> covers the mouse's share.
+
+A reaction test runs the same chain in the other order: the screen draws the signal, you react, and your mouse reports the click. The rig timed two apps on one computer, so read its 15 to 16 ms as one measured case. We found no study that repeats the measurement in a desktop browser at several refresh rates.
+
+Browsers add delay of their own. In a 2021 study, a robot finger pressed keys in response to a white square on Windows and Mac computers, and four web experiment platforms logged the presses 80 ms late on average, with the keyboard and the screen included.<sup class="cite"><a href="#source-3">3</a></sup> A reaction-time lab with a 60 Hz monitor and a gaming mouse measured 11.0 ms of delay from its display and 6.8 ms from its mouse.<sup class="cite"><a href="#source-4">4</a></sup>
+
+## Does a higher refresh rate make you react faster?
+
+Your nerves and muscles work the same in front of any screen. A faster screen can lower your times by the delay it removes, and researchers have looked for that saving in people.
+
+In a 2024 study, 18 people clicked on targets as fast as they could while staying accurate, on a monitor running at 60 or 240 Hz. Before each condition the researchers told them a refresh rate, and in half the conditions the stated rate was false. Click times showed no significant difference between the true rates or between the stated ones. The participants expected to do better when told 240 Hz, and they rated their performance higher after the task.<sup class="cite"><a href="#source-5">5</a></sup>
+
+A small study can miss a saving of this size. In a lab study of 1,469 adults, a typical person's simple reaction times varied from trial to trial with a standard deviation of 40 ms,<sup class="cite"><a href="#source-4">4</a></sup> more than twice the 15.5 ms the Lille rig measured.
+
+Researchers who study shooter players traced the benefit to the delay. An NVIDIA team had eight skilled players flick to targets on screens running at 60, 120, 240 and 360 Hz, with delay added to the faster screens so each refresh rate carried the same latency. Refresh rate on its own had no significant effect on flick times, and adding about 30 ms of delay did.<sup class="cite"><a href="#source-6">6</a></sup>
+
+In a study of 101 players, switching from 60 to 144 Hz raised shooting accuracy by about two percentage points. Between 144 and 360 Hz, accuracy showed no significant difference, and the measured delay differed by 7.7 ms.<sup class="cite"><a href="#source-7">7</a></sup> NVIDIA researchers ran or co-authored both studies, and NVIDIA sells the graphics cards that high frame rates need. Our <a href="/guides/how-to-improve-aim-on-pc#3-frame-rate-reach-60-before-you-upgrade">aim guide</a> covers both alongside the research on frame rate.
+
+Each doubling saves half as much. A frame at 120 Hz is 8.3 ms shorter than a frame at 60 Hz, and a move from 120 to 240 Hz saves 4.2 ms more.
+
+## Refresh rate, input lag and response time
+
+Refresh rate counts the frames your screen draws each second. Input lag is the time your screen takes to start showing a frame after your computer sends it, and RTINGS measures it with the mid-screen sensor described above.<sup class="cite"><a href="#source-1">1</a></sup> Response time describes the pixels, which take time to finish changing color once a frame arrives.
+
+Picture processing adds input lag at any refresh rate. Monitors ship with picture modes that process each frame before showing it, and the authors of a timing study of experiment software put that processing at 10 to 20 ms. They also warn that Windows 10 can add a frame of lag with screen scaling switched on.<sup class="cite"><a href="#source-8">8</a></sup> Keep the same picture mode and scaling for the runs you compare.
+
+If you own a high-refresh monitor, check that Windows runs it at full speed in the advanced display settings.
+
+## Test your own screen
+
+The reaction test can show you your screen's share of your score, given enough rounds. Set the <a href="/">reaction time test</a> to 10 rounds. Run five sessions at your screen's top refresh rate and five at 60 Hz, and switch the rate after each session so practice and tiredness land on both. Then compare the two 50-round averages.
+
+One session can't settle it. With a trial-to-trial standard deviation of 40 ms,<sup class="cite"><a href="#source-4">4</a></sup> a 10-round average moves by about 13 ms from luck alone, by our arithmetic. Fifty rounds bring that down to about 6 ms.
+
+On one setup the delay sits inside each round, so your personal best and your trend stay comparable from day to day. A 60 Hz laptop and a 240 Hz desktop measure the same reflexes through different delays, so compare scores from the same screen. The <a href="/aim-trainer">Aim Trainer</a> takes the same approach: five runs before a change and five after.
+
+## Frequently asked questions
+
+### Does a 144 Hz monitor improve reaction time?
+
+It lowers the time a test measures and leaves your reflexes where they were. A frame lasts 6.9 ms at 144 Hz and 16.7 ms at 60 Hz, so the signal reaches your eyes sooner.<sup class="cite"><a href="#source-1">1</a></sup> One lab measured 15.5 ms less delay at 120 Hz than at 60 Hz,<sup class="cite"><a href="#source-2">2</a></sup> and in a study of 101 players a switch from 60 to 144 Hz raised shooting accuracy by about two percentage points.<sup class="cite"><a href="#source-7">7</a></sup>
+
+### Is 60 Hz good enough for a reaction time test?
+
+Yes. A 60 Hz screen adds a similar delay to each round, so your scores stay comparable with each other and your trend follows your reflexes. In the one lab measurement we found, a 60 Hz setup responded about 16 ms later than the same setup at 120 Hz.<sup class="cite"><a href="#source-2">2</a></sup> Compare your times with your own history on the same screen.
+
+### What is the difference between refresh rate and input lag?
+
+Refresh rate counts the frames your screen draws each second. Input lag is the time your screen takes to start showing a frame after your computer sends it.<sup class="cite"><a href="#source-1">1</a></sup> A higher refresh rate lowers the least input lag a screen can have, and picture processing can add 10 to 20 ms at any rate.<sup class="cite"><a href="#source-8">8</a></sup>
+
+## Sources
+
+<ol class="sources-list">
+  <li id="source-1">
+    RTINGS. Our monitor input tests: input lag. <em>RTINGS.com</em>.
+    <a href="https://www.rtings.com/monitor/tests/inputs/input-lag" rel="noopener">
+      rtings.com
+    </a>
+  </li>
+  <li id="source-2">
+    Casiez, G., Pietrzak, T., Marchal, D., Poulmane, S., Falce, M., &amp; Roussel, N. (2017).
+    Characterizing latency in touch and button-equipped interactive systems.{' '}
+    <em>Proceedings of the 30th Annual ACM Symposium on User Interface Software and Technology</em>.
+    <a href="https://dl.acm.org/doi/10.1145/3126594.3126606">dl.acm.org</a>
+  </li>
+  <li id="source-3">
+    Anwyl-Irvine, A., Dalmaijer, E. S., Hodges, N., &amp; Evershed, J. K. (2021). Realistic
+    precision and accuracy of online experiment platforms, web browsers, and devices.{' '}
+    <em>Behavior Research Methods</em>.
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8367876/">pmc.ncbi.nlm.nih.gov</a>
+  </li>
+  <li id="source-4">
+    Woods, D. L., Wyma, J. M., Yund, E. W., Herron, T. J., &amp; Reed, B. (2015). Factors
+    influencing the latency of simple reaction time. <em>Frontiers in Human Neuroscience</em>.
+    <a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2015.00131/full">
+      frontiersin.org
+    </a>
+  </li>
+  <li id="source-5">
+    Bosch, E., Welsch, R., Ayach, T., Katins, C., &amp; Kosch, T. (2024). The illusion of
+    performance: The effect of phantom display refresh rates on user expectations and reaction
+    times. <em>Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</em>.
+    <a href="https://arxiv.org/abs/2401.17706">arxiv.org</a>
+  </li>
+  <li id="source-6">
+    Spjut, J., Boudaoud, B., Binaee, K., et al. (2019). Latency of 30 ms benefits first person
+    targeting tasks more than refresh rate above 60 Hz. <em>SIGGRAPH Asia 2019 Technical Briefs</em>
+    .
+    <a href="https://research.nvidia.com/publication/2019-11_latency-30-ms-benefits-first-person-targeting-tasks-more-refresh-rate-above-60">
+      research.nvidia.com
+    </a>
+  </li>
+  <li id="source-7">
+    Toth, A. J., Kim, J., Spjut, J., et al. (2026). Monitor refresh rate impacts FPS video gamers'
+    perceptions of display "smoothness" and target acquisition performance.{' '}
+    <em>Social Sciences &amp; Humanities Open</em>.
+    <a href="https://www.sciencedirect.com/science/article/pii/S2590291126003396">
+      sciencedirect.com
+    </a>
+  </li>
+  <li id="source-8">
+    Bridges, D., Pitiot, A., MacAskill, M. R., &amp; Peirce, J. W. (2020). The timing mega-study:
+    Comparing a range of experiment generators, both lab-based and online. <em>PeerJ</em>.
+    <a href="https://peerj.com/articles/9414/">peerj.com</a>
+  </li>
+</ol>
+
+<section class="article-cta">
+  <h2>Time your screen</h2>
+
+Ten rounds on the reaction test set your baseline. Switch your refresh rate, run ten more, and repeat until the two averages settle.
+
+  <a href="/" class="btn btn-primary">Take the Reaction Time Test</a>
+</section>

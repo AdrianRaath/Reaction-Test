@@ -1,0 +1,172 @@
+---
+/**
+ * End-to-end latency (mouse press to screen response) at 60 and 120 Hz, from
+ * Casiez et al. (2017), Table 6: a Logitech G9 mouse at 1000 Hz on a MacBook
+ * Pro driving a Dell S2716DG monitor, light sensor at the center of the
+ * display, at least 150 presses per condition. The paper's two test apps were
+ * written with the GLUT and Qt toolkits; the group labels name them.
+ *
+ * Doubling the refresh rate saved 15.5 ms (GLUT) and 15.9 ms (Qt), the
+ * paper's own figures (36.6 - 21.1 and 45.5 - 29.6).
+ *
+ * Brightness encodes the refresh rate (60 Hz = full ink, 120 Hz = muted
+ * ink), never hue, and every row is named in text, so no legend. Bars from a
+ * zero baseline, values in mono (Monospace-Numerals Rule). Static HTML/CSS,
+ * zero JS.
+ */
+const AXIS_MAX = 50;
+
+const groups = [
+  {
+    label: 'Test app 1 (GLUT)',
+    saved: '15.5',
+    rows: [
+      { hz: 60, ms: 36.6 },
+      { hz: 120, ms: 21.1 },
+    ],
+  },
+  {
+    label: 'Test app 2 (Qt)',
+    saved: '15.9',
+    rows: [
+      { hz: 60, ms: 45.5 },
+      { hz: 120, ms: 29.6 },
+    ],
+  },
+];
+
+const width = (ms: number) => ((ms / AXIS_MAX) * 100).toFixed(1);
+---
+
+<figure
+  class="guide-figure"
+  aria-label="Milliseconds from a mouse press to the screen's response on one computer. Test app 1: 36.6 at 60 hertz and 21.1 at 120 hertz, 15.5 less. Test app 2: 45.5 at 60 hertz and 29.6 at 120 hertz, 15.9 less."
+>
+  <figcaption class="guide-figure-head">
+    <span class="guide-figure-title"
+      ><span class="guide-figure-emoji" aria-hidden="true">🖥️</span>Doubling the refresh rate cut
+      the delay by about 16 ms</span
+    >
+    <span class="guide-figure-sub"
+      >Milliseconds from a mouse press to the screen's response, at 60 and 120 Hz</span
+    >
+  </figcaption>
+
+  <div class="rd-groups" aria-hidden="true">
+    {
+      groups.map((g) => (
+        <div class="rd-group">
+          <span class="rd-group-label">{g.label}</span>
+          {g.rows.map((r) => (
+            <div class="rd-row">
+              <span class="rd-name">{r.hz} Hz</span>
+              <div class="rd-track">
+                <div
+                  class:list={['rd-bar', { 'rd-bar--fast': r.hz === 120 }]}
+                  style={`width: ${width(r.ms)}%`}
+                />
+                <span class="rd-value">{r.ms.toFixed(1)} ms</span>
+              </div>
+            </div>
+          ))}
+          <span class="rd-note">
+            <span class="rd-note-value">{g.saved} ms</span> less at 120 Hz
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="guide-figure-source">
+    Source: Casiez et al. (2017),{' '}
+    <em>Proceedings of the 30th Annual ACM Symposium on User Interface Software and Technology</em>.
+    A 1000 Hz gaming mouse on a MacBook Pro with an external monitor, light sensor at the center of
+    the screen.
+  </p>
+</figure>
+
+<style>
+  .rd-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-block-start: var(--space-lg);
+  }
+
+  .rd-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rd-group-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .rd-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: center;
+  }
+
+  .rd-name {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .rd-track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    /* Room for the value label at full bar width. */
+    padding-inline-end: 60px;
+  }
+
+  /* 60 Hz at full ink: the slower screen is the baseline the saving is
+     measured from. */
+  .rd-bar {
+    height: 12px;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--ink-primary);
+  }
+
+  /* 120 Hz muted by brightness, never hue. */
+  .rd-bar--fast {
+    background-color: color-mix(in srgb, var(--ink-secondary) 55%, transparent);
+  }
+
+  .rd-value {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .rd-note {
+    padding-inline-start: calc(3.5rem + var(--space-md));
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .rd-note-value {
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 560px) {
+    .rd-row {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      column-gap: var(--space-sm);
+    }
+
+    .rd-note {
+      padding-inline-start: calc(3rem + var(--space-sm));
+    }
+  }
+</style>

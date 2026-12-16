@@ -180,10 +180,14 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
       2026-12-13; polling rate, debounce and switches ride in the H2s). Replaces
       the F1 guide, which moved to the backlog. Built 2026-12-13 at
       `/guides/does-your-mouse-affect-cps`, with its approved tool-page
-      changes; uncommitted.
-   3. Refresh rate and input lag → Reaction test and Aim. Working keyword "does
-      refresh rate affect reaction time". Must agree with the aim guide's
-      frame-rate section.
+      changes; committed and merged (55e089b).
+   3. Refresh rate and input lag → Reaction test and Aim. Keyword "does
+      refresh rate affect reaction time" (confirmed by the maintainer
+      2026-12-16). Agrees with the aim guide's frame-rate section (same two
+      NVIDIA studies, same figures). Built 2026-12-16 at
+      `/guides/does-refresh-rate-affect-reaction-time`; uncommitted on `dev`.
+      Its tool-page and methodology changes were approved by the maintainer
+      the same day and made.
    4. Visual memory capacity → Memory test. Keyword settled after research.
 
    The guide takes the informational query; the tool page keeps its "test"
@@ -279,3 +283,22 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   no clicks (62 a second at 125 Hz), a lighter switch adds about 4%, a long
   debounce setting can cap clicks; the `/cps` FAQ and hardware factor link
   the guide.
+- 2026-12-16: Guide 3 built: `does-refresh-rate-affect-reaction-time.mdx`,
+  eight sources, one figure (`RefreshDelay`: press-to-screen delay at 60 and
+  120 Hz, Casiez et al. 2017) and a frame-length table. Finding: the
+  reaction test stamps its clock before the screen draws the green, and one
+  lab rig measured 15.5 to 15.9 ms less delay at 120 Hz than at 60 Hz (a
+  little over two frames between redraw and light at each rate); the one
+  controlled people study read in full (18 people, 60 against 240 Hz) found
+  no significant change in click times. Two Springer papers on refresh rate
+  and esports reaction time (Murakami et al., 2020 and 2021) are paywalled
+  and left uncited. RTINGS was read through search-result text only, since
+  its page needs a browser to render. Stop-slop skill pass run. Sitemap 24
+  URLs. Alignment changes proposed to the maintainer and approved the same
+  day, then made: the home FAQ "Does monitor refresh rate affect my score?"
+  (clock starts before the screen draws, about 16 ms less delay at 120 Hz,
+  guide link; visible answer and frontmatter match), the `/methodology`
+  screen bullet (more than two frames between redraw and light) with a link
+  to the guide and `LAST_UPDATED` moved to 16 December, the improve guide's
+  refresh-rate bullet (linked; `dateModified` moved), and the F1 "Cut
+  hardware lag" tip card.
