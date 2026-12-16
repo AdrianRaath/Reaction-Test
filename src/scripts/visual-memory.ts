@@ -307,8 +307,8 @@ function endRun(): void {
 
 function messageFor(reached: number): string {
   if (reached >= 20) return 'Exceptional recall. Very few people hold this many tiles.';
-  if (reached >= 15) return 'Strong recall, well above average.';
-  if (reached >= 10) return 'Around average, and a good base to build on.';
+  if (reached >= 15) return 'Strong recall. That takes heavy chunking.';
+  if (reached >= 10) return 'Good run. Young adults in one lab study recalled about 8 squares.';
   if (reached >= 5) return 'Solid start. Try grouping tiles into shapes.';
   return 'Warming up. Look for a shape in the pattern rather than single tiles.';
 }

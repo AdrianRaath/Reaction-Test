@@ -163,7 +163,7 @@ export const visualMemoryTool = defineTool({
   },
   milestones: [
     { id: 'level-5', name: 'Level 5', threshold: 5, detail: 'Warmed up' },
-    { id: 'level-10', name: 'Level 10', threshold: 10, detail: 'Around average' },
+    { id: 'level-10', name: 'Level 10', threshold: 10, detail: 'Good recall' },
     { id: 'level-15', name: 'Level 15', threshold: 15, detail: 'Strong recall' },
     { id: 'level-20', name: 'Level 20', threshold: 20, detail: 'Exceptional' },
     { id: 'level-25', name: 'Level 25', threshold: 25, detail: 'Almost nobody' },

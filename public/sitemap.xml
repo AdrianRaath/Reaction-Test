@@ -81,6 +81,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://reflexlab.co/guides/visual-memory-capacity</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://reflexlab.co/about</loc>
     <priority>0.5</priority>
   </url>

@@ -1,0 +1,125 @@
+---
+/**
+ * Pattern span on a 5×5 grid by the pattern's symmetry, from Hamilton, Brown
+ * & Rossi-Arnaud (2018), Experiment 1: 50 adults (20 aged 20–27, 30 aged
+ * 73–93), red squares shown for 3 s, span = the largest pattern reproduced
+ * in full on two of three tries. The four means are the paper's condition
+ * means across both age groups (random 3.64, vertical 6.99, horizontal 6.46,
+ * diagonal 4.66); the group-by-symmetry interaction was not significant.
+ *
+ * The paper's "vertical symmetry" mirrors a pattern about a vertical axis,
+ * so the row label reads "left to right"; "horizontal" mirrors top to
+ * bottom.
+ *
+ * Brightness separates the no-symmetry baseline (muted ink) from the three
+ * symmetrical patterns (full ink), never hue, and every row is named in
+ * text, so no legend. Bars from a zero baseline, values in mono
+ * (Monospace-Numerals Rule). Static HTML/CSS, zero JS.
+ */
+const AXIS_MAX = 8;
+
+const rows = [
+  { name: 'Scattered at random', span: 3.64, symmetric: false },
+  { name: 'Mirrored on a diagonal', span: 4.66, symmetric: true },
+  { name: 'Mirrored top to bottom', span: 6.46, symmetric: true },
+  { name: 'Mirrored left to right', span: 6.99, symmetric: true },
+];
+
+const width = (span: number) => ((span / AXIS_MAX) * 100).toFixed(1);
+---
+
+<figure
+  class="guide-figure"
+  aria-label="Mean number of squares recalled from a 5 by 5 grid, by the pattern's symmetry, across 50 adults. Scattered at random: 3.64 squares. Mirrored on a diagonal: 4.66. Mirrored top to bottom: 6.46. Mirrored left to right: 6.99 squares."
+>
+  <figcaption class="guide-figure-head">
+    <span class="guide-figure-title"
+      ><span class="guide-figure-emoji" aria-hidden="true">🧩</span>A mirrored pattern added three
+      squares to the span</span
+    >
+    <span class="guide-figure-sub"
+      >Mean pattern span in squares on a 5 by 5 grid, by the pattern's symmetry (50 adults)</span
+    >
+  </figcaption>
+
+  <div class="sy-rows" aria-hidden="true">
+    {
+      rows.map((r) => (
+        <div class="sy-row">
+          <span class="sy-name">{r.name}</span>
+          <div class="sy-track">
+            <div
+              class:list={['sy-bar', { 'sy-bar--symmetric': r.symmetric }]}
+              style={`width: ${width(r.span)}%`}
+            />
+            <span class="sy-value">{r.span.toFixed(2)}</span>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="guide-figure-source">
+    Source: Hamilton, Brown &amp; Rossi-Arnaud (2018), <em>Frontiers in Psychology</em>. Means
+    across 20 adults in their twenties and 30 aged 73 to 93. Both groups gained from symmetry.
+  </p>
+</figure>
+
+<style>
+  .sy-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-block-start: var(--space-lg);
+  }
+
+  .sy-row {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: center;
+  }
+
+  .sy-name {
+    font-size: 0.8125rem;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .sy-track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    /* Room for the value label at full bar width. */
+    padding-inline-end: 40px;
+  }
+
+  /* The no-symmetry baseline, muted by brightness, never hue. */
+  .sy-bar {
+    height: 12px;
+    border-radius: 0 4px 4px 0;
+    background-color: color-mix(in srgb, var(--ink-secondary) 55%, transparent);
+  }
+
+  .sy-bar--symmetric {
+    background-color: var(--ink-primary);
+  }
+
+  .sy-value {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  /* Narrow screens: the name sits on its own line above the bar, so a long
+     label never squeezes the plot. */
+  @media (max-width: 560px) {
+    .sy-row {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 4px;
+    }
+  }
+</style>

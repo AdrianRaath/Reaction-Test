@@ -185,10 +185,14 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
       refresh rate affect reaction time" (confirmed by the maintainer
       2026-12-16). Agrees with the aim guide's frame-rate section (same two
       NVIDIA studies, same figures). Built 2026-12-16 at
-      `/guides/does-refresh-rate-affect-reaction-time`; uncommitted on `dev`.
-      Its tool-page and methodology changes were approved by the maintainer
-      the same day and made.
-   4. Visual memory capacity → Memory test. Keyword settled after research.
+      `/guides/does-refresh-rate-affect-reaction-time`, with its approved
+      tool-page and methodology changes; committed on `dev` (4f5cb05), not
+      yet on `main`.
+   4. Visual memory capacity → Memory test. Keyword "visual memory capacity"
+      (maintainer picked it 2026-12-16, after the research; "visual memory by
+      age" and "can you increase it" ride in the H2s). Built 2026-12-16 at
+      `/guides/visual-memory-capacity`; uncommitted on `dev`. Its Memory-page
+      changes were approved by the maintainer the same day and made.
 
    The guide takes the informational query; the tool page keeps its "test"
    query and its existing section on the topic, which links to the guide.
@@ -302,3 +306,39 @@ Can ship guide by guide. Each guide follows `NEW-GUIDE.md`.
   to the guide and `LAST_UPDATED` moved to 16 December, the improve guide's
   refresh-rate bullet (linked; `dateModified` moved), and the F1 "Cut
   hardware lag" tip card.
+- 2026-12-16: Guide 4 built: `visual-memory-capacity.mdx`, nine sources,
+  two figures (`SymmetrySpan`: pattern span by symmetry, Hamilton et al.
+  2018; `PatternSpanByAge`: grid-test score by age band, Johnson et al.
+  2010, Table 1). Findings: capacity is about four items (Luck & Vogel
+  1997; Cowan 2001, three to five chunks); on a 5 by 5 grid the mean span
+  was 3.64 squares scattered at random and 6.99 mirrored left to right; in
+  the BBC online grid test (95,199 adults, 2-second display like ours) the
+  mean fell from 5.53 patterns out of 10 at 18 to 20 to 3.42 at 61 to 65,
+  about half a pattern per decade by our arithmetic; a six-week trial of
+  11,430 adults found gains on trained tasks and very small differences
+  from the control group on untrained tests (Owen et al. 2010). The Visual
+  Patterns Test norms (Della Sala et al. 1999) are paywalled, so the guide
+  cites that paper for the test's purpose only and quotes no norm. The BBC
+  test scored all-or-none and ours gives three lives, so the guide says
+  the scores don't convert. Stop-slop skill pass run. Sitemap 25 URLs.
+  Proposed to the maintainer, approved the same day and made on the Memory
+  page: "three to four separate items" to "about four" with a guide link,
+  the "Does visual memory decline with age?" answer rewritten to the BBC
+  figures (visible answer and frontmatter match), and the symmetry result
+  added to the "Chunk tiles into shapes" tip. Flagged, no change made: "Most people reach level 8 to 12" has no published
+  source (the lab figure for young adults is about 8 squares recalled in
+  full, which is level 6 here, under stricter rules).
+  Also flagged: the in-test result messages call level 10 and up "around
+  average" while the page's table puts the typical range at 8 to 12.
+- 2026-12-16: Memory test labels softened after guide 4, proposed to the
+  maintainer with current and new text and approved the same day. No
+  threshold, band boundary or milestone number moved. The page now anchors
+  to the one sourced figure (40 young adults averaged about 8 squares,
+  Hamilton et al. 2018, the count level 6 asks for) in place of "Most
+  people reach level 8 to 12": intro line, the "good score" opening ("level
+  8 or above", was "level 12 or above"), three table descriptions (13–17
+  "Strong", 8–12 "Good", 4–7 "Near the lab figure") and the "What is a good
+  visual memory score?" answer (visible and frontmatter match). In the
+  test: the result messages at level 15 and level 10 and the Level 10
+  milestone label ("Good recall", was "Around average") in
+  `src/data/tool-defs.ts`. Unit tests pass (280).

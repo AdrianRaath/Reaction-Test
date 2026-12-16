@@ -1,0 +1,133 @@
+---
+/**
+ * Mean Visual Pattern Span score by age group, from Johnson, Logie &
+ * Brockmole (2010), Table 1: 95,199 adults tested online through the BBC
+ * Science pages (May 2006 to March 2007). Ten grids of white and blue
+ * squares, each shown for 2 s, from 3×3 with 5 squares to 5×5 with 9; the
+ * score is the number of patterns recalled in full (0–10).
+ *
+ * The slope quoted in the title is our arithmetic on the table: 5.53 at a
+ * mean age of 18.93 down to 3.42 at 62.72 is 0.048 patterns per year, about
+ * half a pattern per decade. Group sizes shrink with age (11,595 at 18–20,
+ * 104 at 81+); the source line says so.
+ *
+ * Single-series magnitude chart: neutral bars from a zero baseline, values
+ * in mono (Monospace-Numerals Rule), the highest-scoring band emphasized by
+ * brightness, never colour. Static HTML/CSS, zero JS.
+ */
+const AXIS_MAX = 6;
+
+const rows = [
+  { band: '18–20', score: 5.53 },
+  { band: '21–25', score: 5.42 },
+  { band: '26–30', score: 5.2 },
+  { band: '31–35', score: 5.0 },
+  { band: '36–40', score: 4.75 },
+  { band: '41–45', score: 4.45 },
+  { band: '46–50', score: 4.15 },
+  { band: '51–55', score: 3.91 },
+  { band: '56–60', score: 3.67 },
+  { band: '61–65', score: 3.42 },
+  { band: '66–70', score: 3.04 },
+  { band: '71–75', score: 2.91 },
+  { band: '76–80', score: 2.75 },
+  { band: '81+', score: 2.67 },
+];
+
+const width = (score: number) => ((score / AXIS_MAX) * 100).toFixed(1);
+---
+
+<figure
+  class="guide-figure"
+  aria-label="Mean number of grid patterns recalled in full, out of 10, by age group, from 95,199 adults tested online. Ages 18 to 20: 5.53, the highest. 21 to 25: 5.42. 26 to 30: 5.20. 31 to 35: 5.00. 36 to 40: 4.75. 41 to 45: 4.45. 46 to 50: 4.15. 51 to 55: 3.91. 56 to 60: 3.67. 61 to 65: 3.42. 66 to 70: 3.04. 71 to 75: 2.91. 76 to 80: 2.75. 81 and over: 2.67."
+>
+  <figcaption class="guide-figure-head">
+    <span class="guide-figure-title"
+      ><span class="guide-figure-emoji" aria-hidden="true">🎂</span>Scores fall by about half a
+      pattern per decade</span
+    >
+    <span class="guide-figure-sub"
+      >Mean grid patterns recalled in full, out of 10, by age group (95,199 adults online)</span
+    >
+  </figcaption>
+
+  <div class="pa-rows" aria-hidden="true">
+    {
+      rows.map((r, i) => (
+        <div class="pa-row">
+          <span class="pa-band">{r.band}</span>
+          <div class="pa-track">
+            <div
+              class:list={['pa-bar', { 'pa-bar--top': i === 0 }]}
+              style={`width: ${width(r.score)}%`}
+            />
+            <span class="pa-value">{r.score.toFixed(2)}</span>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="guide-figure-source">
+    Source: Johnson, Logie &amp; Brockmole (2010), <em>Intelligence</em>. Groups shrink with age,
+    from 11,595 people aged 18 to 20 down to 104 aged 81 and over.
+  </p>
+</figure>
+
+<style>
+  .pa-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-block-start: var(--space-lg);
+  }
+
+  .pa-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: center;
+  }
+
+  .pa-band {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .pa-track {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    /* Room for the value label at full bar width. */
+    padding-inline-end: 40px;
+  }
+
+  .pa-bar {
+    height: 10px;
+    border-radius: 0 4px 4px 0;
+    background-color: color-mix(in srgb, var(--ink-secondary) 55%, transparent);
+  }
+
+  /* The highest-scoring band, emphasized by brightness, never colour. */
+  .pa-bar--top {
+    background-color: var(--ink-primary);
+  }
+
+  .pa-value {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    .pa-row {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      column-gap: var(--space-sm);
+    }
+  }
+</style>
